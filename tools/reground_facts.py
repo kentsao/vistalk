@@ -43,8 +43,12 @@ the scenario must be adapted to the real image.
 Look at the image and produce:
 - match_quality:
     "good"    = image fits the draft intro as-is,
-    "partial" = image fits the TOPIC, but title/intro needed rewriting,
-    "poor"    = image cannot plausibly host any scenario for this topic.
+    "partial" = image belongs to the topic group, even loosely — your rewritten
+                title/intro/facts adapt the scenario to it,
+    "poor"    = ONLY if the image clearly does not belong to the topic group at
+                all (e.g. a bus depot photo for the "supermarket" topic).
+  The draft is disposable; do not judge the image against it. When unsure
+  between partial and poor, choose partial.
 - title: keep the draft title if it fits the image, otherwise a new short
   specific title for what the image shows.
 - intro: 1-2 sentences setting the scene for THIS image, second person

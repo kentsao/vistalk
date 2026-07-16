@@ -15,8 +15,13 @@ from typing import Any, Optional
 import httpx
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-# Default chosen by bench_models.py results; override with VISTALK_MODEL.
-CHAT_MODEL = os.environ.get("VISTALK_MODEL", "qwen3-vl:8b")
+# Default chosen by bench_models.py results (2026-07, M1 16GB): 4b-instruct is
+# 2-4x faster than the thinking variants (~25s/assessment, ~37s/vision call)
+# with comparable judging; 8b (thinking) is the optional quality tier. The
+# instruct model's holistic overall_score is poorly calibrated — clients should
+# derive overall from the content/grammar/vocabulary sub-scores instead.
+# Override with VISTALK_MODEL.
+CHAT_MODEL = os.environ.get("VISTALK_MODEL", "qwen3-vl:4b-instruct")
 EMBED_MODEL = os.environ.get("VISTALK_EMBED_MODEL", "nomic-embed-text")
 
 TOOLS_DIR = Path(__file__).resolve().parent

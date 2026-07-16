@@ -1,0 +1,715 @@
+{
+  "format_version": 1,
+  "name": "Vistalk Seed Pack",
+  "language": "en",
+  "built": "2026-07-16",
+  "topics": [
+    {
+      "topic": "airport",
+      "topic_id": "airport",
+      "scenarios": [
+        {
+          "title": "American Airlines Check-In Counter",
+          "intro": "You just walked into an American Airlines check-in counter area.",
+          "difficulty": "beginner",
+          "image_query": "airport check-in counter busy airline employee luggage baggage tag",
+          "key_facts": [
+            "A large sign displays 'American' with the airline's logo on the wall.",
+            "A white container holds red and white boarding passes or luggage tags.",
+            "The counter surface has a brown, speckled granite pattern.",
+            "Ventilation grilles are visible on the ceiling above the counter.",
+            "Metallic panels form part of the wall behind the counter.",
+            "Some items in the container have strings attached (likely luggage tags).",
+            "The area appears clean and well-organized."
+          ],
+          "hints": [
+            "I see people waiting in line at the check-in counter.",
+            "What's the sign saying? It says 'Baggage Drop'.",
+            "There's a person with a blue baggage tag on their suitcase."
+          ],
+          "reference_answers": [
+            "You are at an American Airlines check-in counter. There is a white cup with red and white boarding passes. The wall has the American logo. The counter surface is brown and speckled. It looks clean and organized.",
+            "In front of an American Airlines check-in counter, you see a marble-patterned surface holding a white container filled with red and white boarding passes marked 'American Airlines.' Behind it, the wall prominently displays the airline's name alongside its iconic logo. The area is modern, featuring metallic panels and ceiling vents that contribute to the airport's professional atmosphere."
+          ],
+          "id": "airport--check-in-counter-chaos",
+          "image": {
+            "file": "airport--check-in-counter-chaos.jpg",
+            "credit": "Grant Wickes",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/52457073@N08/7417245924",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Flight Information Display at Airport Gate",
+          "intro": "You just walked into an airport terminal and are looking up at a large digital flight board showing departure details.",
+          "difficulty": "intermediate",
+          "image_query": "airport gate boarding pass airline staff passenger queue jet bridge departure board",
+          "key_facts": [
+            "A digital flight information board hangs from the ceiling in an airport terminal.",
+            "Columns labeled Airline, Flight number, Destination (To), Scheduled time (Std/Etd), Remarks.",
+            "Text is displayed in both English and Chinese characters.",
+            "The scheduled departure time is 19:30 with \"On Time\" status.",
+            "Below the main board, a smaller screen shows a person’s face.",
+            "Overhead lighting illuminates the area with bright ceiling lights.",
+            "Metal beams and structural fixtures are visible above."
+          ],
+          "hints": [
+            "I see someone holding a boarding pass for flight 507.",
+            "What's on the departure board? It shows 'Gate C6' and '15 minutes left'.",
+            "A flight attendant is helping people with their bags."
+          ],
+          "reference_answers": [
+            "This is an airport flight information board. It shows what flight to take and when it leaves. The time is 19:30, and it says \"On Time\". There's a small screen below with someone’s picture. The lights above are bright. You can see the ceiling beams too.",
+            "The digital departure board provides real-time flight information for passengers at an airport gate. Each column clearly labels Airline, Flight number (e.g., 128), destination airport, scheduled departure time, and remarks. The display uses bilingual text in English and Chinese to serve international travelers. A secondary screen below shows a live feed of airline staff. The terminal’s ceiling features modern lighting fixtures and structural beams, contributing to the busy yet orderly environment characteristic of major airports."
+          ],
+          "id": "airport--boarding-pass-confusion",
+          "image": {
+            "file": "airport--boarding-pass-confusion.jpg",
+            "credit": "u07ch",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/76705972@N00/5093093600",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Baggage Claim Area at Airport",
+          "intro": "You've just arrived at the airport's baggage claim area. You're standing near the carousel, waiting for your luggage.",
+          "difficulty": "advanced",
+          "image_query": "airport baggage claim baggage carousel airline staff passenger luggage retrieval frustration",
+          "key_facts": [
+            "A woman in a blue uniform checks a black suitcase with a tablet",
+            "Passengers stand around the baggage carousel holding their luggage",
+            "The baggage claim area has rows of carousels and fluorescent lighting",
+            "An AA logo is visible on the wall behind the counter",
+            "A sign reads 'Baggage Claim' above the service desk",
+            "People are waiting for their bags, some looking at phones",
+            "The woman wears a name tag with an airline logo and a lanyard",
+            "Number '1' is displayed on the baggage carousel"
+          ],
+          "hints": [
+            "I see someone helping a passenger find lost luggage.",
+            "What's written on the sign? It says 'Lost Luggage Service'.",
+            "She's checking a suitcase against her tablet. Why might it be important?"
+          ],
+          "reference_answers": [
+            "Simple: A woman in blue checks a black suitcase. She uses a tablet. Passengers stand near the carousel. Some carry bags. The area has bright lights. You wait for your luggage. There's an AA sign on the wall.\nFluent: At the airport baggage claim, passengers gather around carousel number one. A uniformed woman examines a lost suitcase using her tablet. Others wait with suitcases or bags, some checking phones. Fluorescent lights illuminate the space while an AA logo glows on the wall. The atmosphere is calm as travelers anticipate their luggage arriving.",
+            "Simple: People are waiting for their bags at the airport. A woman in blue checks a black suitcase. She uses a tablet. There are many carousels with numbers. Some passengers carry suitcases. The lights are bright. You see an AA sign on the wall.\nFluent: In this busy baggage claim area, travelers patiently wait near carousel number one. A uniformed staff member is carefully verifying a lost suitcase against her tablet. Other passengers hold their luggage or look at phones while standing in line. Fluorescent lighting casts light over the patterned floor and the AA logo on the wall. The scene captures the quiet anticipation of finding your belongings."
+          ],
+          "id": "airport--airline-crew-interaction",
+          "image": {
+            "file": "airport--airline-crew-interaction.jpg",
+            "credit": "Grant Wickes",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/52457073@N08/7417127776",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Airport Baggage Claim Belt",
+          "intro": "You just walked into the airport terminal and see a moving luggage belt carrying suitcases toward you.",
+          "difficulty": "advanced",
+          "image_query": "airport luggage carousel suitcases",
+          "key_facts": [
+            "A blue suitcase is on a moving conveyor belt in an airport baggage claim area.",
+            "Several other suitcases are visible on or near the belt, including one with wheels and another pulled by a person.",
+            "People are standing nearby, waiting for their luggage — one holds a stuffed animal, another carries a backpack.",
+            "The background shows airport terminal elements like counters and signage, though not clearly legible.",
+            "The floor is shiny and reflective, typical of an airport interior."
+          ],
+          "hints": [
+            "I see someone stressed about lost luggage.",
+            "What does the sign say? It says 'Baggage Retrieval: Contact Lost & Found'.",
+            "The man has a printed form. What's he doing? Checking it on his phone."
+          ],
+          "reference_answers": [
+            "A blue suitcase sits on a moving belt. People are waiting nearby with their bags. This is in an airport baggage claim area. The floor is shiny. Everyone is waiting for their luggage to arrive.",
+            "In this airport baggage claim zone, travelers stand by as suitcases roll along the conveyor belt. A bright blue suitcase is prominent in the foreground. One person holds a stuffed toy, another carries a backpack. The polished floor reflects the lights and movement of the scene."
+          ],
+          "id": "airport--luggage-handling-dilemma",
+          "image": {
+            "file": "airport--luggage-handling-dilemma.jpg",
+            "url": "https://live.staticflickr.com/7259/7644763220_f71a2b6788_b.jpg",
+            "credit": "bradleygee",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/13951072@N00/7644763220",
+            "provider": "openverse"
+          },
+          "rejected_urls": [],
+          "match_quality": "partial"
+        }
+      ]
+    },
+    {
+      "topic": "city park",
+      "topic_id": "city-park",
+      "scenarios": [
+        {
+          "title": "Empty Playground in a Park",
+          "intro": "You just stepped into an empty city park after a storm, where the playground equipment stands still under bare trees.",
+          "difficulty": "beginner",
+          "image_query": "playground swings children park",
+          "key_facts": [
+            "A colorful playground with orange slides and blue poles sits on muddy ground.",
+            "Large leafless trees surround the area, their branches stretching across the sky.",
+            "A black metal fence is visible behind the playground, with buildings in the distance.",
+            "Yellow signs with X's and O's are attached to the play structure.",
+            "An empty bench sits near the slide, untouched after the rain.",
+            "The ground looks wet and muddy from recent rainfall.",
+            "The sky is overcast with gray clouds."
+          ],
+          "hints": [
+            "'What's happening at the playground?'",
+            "Look for children on swings and slides.",
+            "Can you see any colors in the picture?"
+          ],
+          "reference_answers": [
+            "A playground has orange slides and blue poles. It’s in a park with bare trees. The ground is muddy. There are signs with X's and O's. A bench is empty. No one is playing. The sky is cloudy.",
+            "After a storm, this city park playground sits quiet under leafless trees. Its colorful structure — orange slides, blue poles, yellow game signs — stands on wet dirt. Behind it, a fence and distant buildings are visible. An empty bench waits nearby. Overcast skies complete the scene."
+          ],
+          "id": "city-park--children-playing-on-swings",
+          "image": {
+            "file": "city-park--children-playing-on-swings.jpg",
+            "url": "https://live.staticflickr.com/34/93484023_33bb079aa8_b.jpg",
+            "credit": "chrismetcalfTV",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/73207064@N00/93484023",
+            "provider": "openverse"
+          },
+          "rejected_urls": [],
+          "match_quality": "good"
+        },
+        {
+          "title": "Woman with Cast in Park",
+          "intro": "You just walked into a sunny park and saw someone sitting on a picnic table with a bright pink cast.",
+          "difficulty": "intermediate",
+          "image_query": "people relaxing lawn park bench",
+          "key_facts": [
+            "A woman sits on a wooden picnic table in a grassy park.",
+            "She has a bright pink cast covering her right arm and leg.",
+            "She wears a blue top, black shorts, and is barefoot.",
+            "The background shows trees, grass, and a paved path.",
+            "Sunlight creates shadows on the ground.",
+            "A small leaf rests on the table surface.",
+            "No other people are visible nearby.",
+            "A signpost stands in the distance."
+          ],
+          "hints": [
+            "'What is he doing at this park?'",
+            "Is there something on his table?",
+            "Look for the colors of the leaves and the man's clothing."
+          ],
+          "reference_answers": [
+            "A woman is sitting on a picnic table. She has a pink cast on her arm and leg. She’s wearing a blue shirt and black shorts. The park is sunny with trees around. There’s a leaf on the table. No one else is nearby.",
+            "In a sunlit city park, a woman sits on a wooden picnic bench with a bright pink cast wrapped from her wrist to her knee. Dressed in casual sportswear — blue top and black shorts — she looks relaxed despite her injury. Shadows stretch across the grass under tall trees. A small leaf lies on the table beside her. In the background, a path winds through greenery, and a distant signpost marks the park’s entrance."
+          ],
+          "id": "city-park--lunchtime-relaxation",
+          "image": {
+            "file": "city-park--lunchtime-relaxation.jpg",
+            "url": "https://live.staticflickr.com/2885/9436560259_7c3f6e0c7c_b.jpg",
+            "credit": "4x4king10",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/51303814@N07/9436560259",
+            "provider": "openverse"
+          },
+          "rejected_urls": [],
+          "match_quality": "good"
+        },
+        {
+          "title": "Autumn Park Dog",
+          "intro": "You just stepped into an autumn park covered in fallen leaves.",
+          "difficulty": "advanced",
+          "image_query": "golden retriever walking on path, fallen leaves, city park, wooden boardwalk",
+          "key_facts": [
+            "A golden retriever stands facing left, its fur a rich golden color.",
+            "The dog wears a black collar with gold hardware.",
+            "Brown and orange leaves cover the ground around it.",
+            "Soft sunlight creates a warm atmosphere.",
+            "Blurred green trees form the background.",
+            "The dog looks calm and attentive.",
+            "The setting is quiet and peaceful.",
+            "A close-up shows the dog's profile."
+          ],
+          "hints": [
+            "'What's special about this dog?', 'Where is the walkway made of?'",
+            "Look for the colors and textures in the leaves.",
+            "How does the environment affect the dog?"
+          ],
+          "reference_answers": [
+            "Simple: There's a golden retriever. It has fluffy brown fur. The dog wears a black collar with gold parts. Brown leaves are on the ground. It looks calm. Soft sunlight shines in the park.\nFluent: A serene autumn scene features a golden retriever standing still, its rich golden coat gleaming under soft sunlight. The dog, wearing a sleek black collar with shiny metal buckles, gazes thoughtfully to the side. Fallen leaves in shades of brown and orange carpet the ground, while blurred green trees form a peaceful backdrop. This quiet moment captures the calm beauty of a park in fall.",
+            "Simple: A golden retriever is standing in an autumn park. It has long, fluffy fur. The dog wears a black collar with gold details. There are many fallen leaves on the ground. Sunlight is soft and warm. The background is green trees.\nFluent: In this tranquil autumn park setting, a golden retriever stands still, its rich golden coat contrasting against the vibrant fall foliage. The dog's black collar features elegant gold hardware, and it gazes calmly to the side as if listening for something. Brown and orange leaves cover the ground, while blurred green trees create a soft, natural backdrop. This peaceful moment highlights the beauty of nature in autumn."
+          ],
+          "id": "city-park--autumn-dog-walk",
+          "image": {
+            "file": "city-park--autumn-dog-walk.jpg",
+            "credit": "unknown",
+            "license": "cc0",
+            "source_page": "https://www.rawpixel.com/image/3284029/free-photo-image-pet-golden-retriever-dog-walking",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Woman Watching Autumn View",
+          "intro": "You just stepped onto a grassy hilltop overlooking a vast autumn forest.",
+          "difficulty": "intermediate",
+          "image_query": "person binoculars birdwatching outdoors",
+          "key_facts": [
+            "A woman stands on a grassy hill, looking through binoculars at distant hills.",
+            "The landscape is covered in trees with red, orange, and yellow leaves.",
+            "Rolling hills stretch into the distance under a clear blue sky.",
+            "She wears a white vest over a red shirt and beige pants.",
+            "Sunlight illuminates the scene, casting shadows on the grass.",
+            "Trees in the foreground are mixed with green and autumn-colored foliage."
+          ],
+          "hints": [
+            "'What's she doing?', 'Where are the birds flying to?'",
+            "Look for the woman's equipment and the birds' actions.",
+            "Is there any water feature in sight?"
+          ],
+          "reference_answers": [
+            "A woman is standing on a hill. She’s using binoculars to look at the view. The trees are colorful — red, orange, yellow. There are hills behind her. The sky is blue and clear. She’s wearing a white vest and beige pants. It’s sunny out.",
+            "An older woman stands atop a grassy hill, gazing through binoculars at an expansive autumn vista. Rolling hills covered in vibrant fall foliage stretch into the distance beneath a cloudless blue sky. Her attire — a red shirt under a white vest and beige trousers — contrasts with the warm colors of the trees. Bright sunlight bathes the scene, casting distinct shadows on the grassy slope."
+          ],
+          "id": "city-park--birdwatching",
+          "image": {
+            "file": "city-park--birdwatching.jpg",
+            "url": "https://cdn.stocksnap.io/img-thumbs/960w/XJGWNPOJ3G.jpg",
+            "credit": "Matt Bango",
+            "license": "cc0",
+            "source_page": "https://stocksnap.io/photo/person-binoculars-XJGWNPOJ3G",
+            "provider": "openverse"
+          },
+          "rejected_urls": [
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Marcia_Pradines%2C_-herstory_%2825473583522%29.jpg/1280px-Marcia_Pradines%2C_-herstory_%2825473583522%29.jpg"
+          ],
+          "match_quality": "good"
+        }
+      ]
+    },
+    {
+      "topic": "coffee shop",
+      "topic_id": "coffee-shop",
+      "scenarios": [
+        {
+          "title": "Espresso being poured into a mug",
+          "intro": "You just stepped up to the espresso machine at your favorite café.",
+          "difficulty": "beginner",
+          "image_query": "Busy coffee shop counter espresso machine morning people",
+          "key_facts": [
+            "An espresso machine pours coffee into a brown mug with a white rim.",
+            "The mug has decorative patterns on its exterior.",
+            "Steam rises from the surface of the hot coffee.",
+            "Shiny metal parts, including the portafilter and drip tray, are visible.",
+            "The background shows blurred metallic surfaces typical of a coffee shop counter.",
+            "No people or customers are visible in this close-up shot."
+          ],
+          "hints": [
+            "There's a person behind the counter making drinks.",
+            "Notice what they're doing with their hands.",
+            "People are around the counter."
+          ],
+          "reference_answers": [
+            "An espresso machine pours coffee into a brown mug with a white rim. The mug has patterns on it. Steam rises from the hot coffee. Shiny metal parts of the machine are visible. No people are in this picture.",
+            "In this close-up, an espresso machine is pouring freshly brewed coffee into a decorative brown mug featuring a white interior and intricate patterns. A light steam rises from the surface of the coffee, indicating it's hot. The gleaming metal components—like the portafilter and drip tray—are clearly visible, reflecting the professional environment of a café. Although the background shows blurred metallic surfaces typical of a coffee shop counter, there are no people present in this focused shot."
+          ],
+          "id": "coffee-shop--morning-rush-at-the-counter",
+          "image": {
+            "file": "coffee-shop--morning-rush-at-the-counter.jpg",
+            "credit": "tapecode",
+            "license": "pdm",
+            "source_page": "https://www.flickr.com/photos/148019735@N08/31813073584",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Coffee Shop Table Setup",
+          "intro": "You walk into a bright cafe with large windows overlooking greenery.",
+          "difficulty": "intermediate",
+          "image_query": "Cozy cafe table smiling barista customers conversation",
+          "key_facts": [
+            "A wooden table holds various dishes and drinks in a cozy cafe.",
+            "Two milkshakes with whipped cream and sprinkles are on the table.",
+            "There is a plate of spaghetti with meatballs and bread.",
+            "Another plate features chicken, carrots, green beans, and rice.",
+            "A slice of crumb cake and a piece of chocolate cake with ice cream are served.",
+            "Large windows in the background show trees and buildings outside.",
+            "The cafe has wooden chairs with brown cushions.",
+            "Natural light streams through the large windows."
+          ],
+          "hints": [
+            "She's handing someone a cup of coffee.",
+            "What kind of drink is she giving?",
+            "Notice how her body language shows she's happy."
+          ],
+          "reference_answers": [
+            "Simple: There's a table in the cafe. It has food and drinks. Two milkshakes are on the table. One has sprinkles. There's spaghetti, chicken, cake, and bread. The windows show trees outside. It's bright.",
+            "Fluent: In this inviting cafe scene, a wooden table is set with an assortment of dishes including spaghetti with meatballs, a chicken entree with vegetables, and two desserts—a crumb cake and chocolate cake topped with ice cream. Two milkshakes, one with colorful sprinkles and the other with chocolate drizzle, sit beside the plates. Large windows frame the view of greenery and buildings outside, while natural light bathes the space in warmth."
+          ],
+          "id": "coffee-shop--coffee-shop-social-interaction",
+          "image": {
+            "file": "coffee-shop--coffee-shop-social-interaction.jpg",
+            "credit": "Manjil Aryal",
+            "license": "cc0",
+            "source_page": "https://wordpress.org/photos/photo/8886a1195a/",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "A Man Sips Coffee in a Historic Café",
+          "intro": "You just walked into a historic café where someone is enjoying a special drink.",
+          "difficulty": "advanced",
+          "image_query": "Coffee bar person gesturing complicated order",
+          "key_facts": [
+            "A man in a suit drinks from a glass.",
+            "He wears a watch on his left wrist.",
+            "A bowl labeled 'Wien 1862' sits prominently in the foreground.",
+            "Empty glasses are placed around the table.",
+            "The background features vertical panels and light through windows.",
+            "The setting is an indoor café or restaurant.",
+            "The photo is black-and-white."
+          ],
+          "hints": [
+            "What is the person explaining?",
+            "How does she gesture to show what she wants?",
+            "Notice the barista's reaction."
+          ],
+          "reference_answers": [
+            "A man drinks coffee. He wears a suit. There's a bowl with 'Wien 1862'. Empty glasses are on the table. It's a historic café.",
+            "In this black-and-white photograph, a man in a suit sips his drink at a vintage café. A bowl marked 'Wien 1862' is prominently displayed, suggesting an old-world charm. The room features vertical paneling and soft light from windows, creating a warm atmosphere."
+          ],
+          "id": "coffee-shop--special-drink-request",
+          "image": {
+            "file": "coffee-shop--special-drink-request.jpg",
+            "credit": "Julien.Belli",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/125615321@N04/14632913461",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Office worker's break at a coffee shop",
+          "intro": "You just walked into a quiet corner of a coffee shop where someone is taking a break from work.",
+          "difficulty": "beginner",
+          "image_query": "Office staff coffee shop sitting at table working",
+          "key_facts": [
+            "A round table with four green bar stools around it",
+            "An open laptop on the table showing a webpage",
+            "The chairs have black metal frames and green seats",
+            "A large potted plant in the background",
+            "Light-colored tile flooring",
+            "Gym equipment visible in the distance",
+            "This is an indoor public space like a café or lobby",
+            "The setting appears to be a relaxed work break area"
+          ],
+          "hints": [
+            "What's he doing at his desk?",
+            "Notice what he's drinking.",
+            "Where does this happen?"
+          ],
+          "reference_answers": [
+            "Simple (A2): There's a table with four green chairs. A laptop is open on the table. Someone is working on it. The place looks like a coffee shop. It's quiet and clean. You can see plants and tiles.",
+            "Fluent (C1): In this modern café lounge, an office worker takes a break at a round table surrounded by green bar stools. An open laptop displays a webpage, suggesting work-related activity. The space features light tile floors, a large potted plant, and distant gym equipment, indicating the building's multifunctional nature. This quiet corner offers a comfortable spot for relaxation during work hours."
+          ],
+          "id": "coffee-shop--office-worker-s-break",
+          "image": {
+            "file": "coffee-shop--office-worker-s-break.jpg",
+            "credit": "Editor B",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/11018968@N00/4759417836",
+            "provider": "openverse"
+          },
+          "match_quality": "good"
+        }
+      ]
+    },
+    {
+      "topic": "restaurant",
+      "topic_id": "restaurant",
+      "scenarios": [
+        {
+          "title": "Bar Counter in a Restaurant",
+          "intro": "You just walked into a restaurant where the bar counter is full of snacks, drinks, and bottles.",
+          "difficulty": "beginner",
+          "image_query": "restaurant counter breakfast service",
+          "key_facts": [
+            "A curved metal bar counter holds bags of chips and glasses.",
+            "Behind the counter, people are standing near shelves with books and magazines.",
+            "Several bottles and condiment dispensers sit on a stainless steel sink area.",
+            "A red beer tap is visible on the right side of the counter.",
+            "The ceiling has exposed pipes and hanging lights.",
+            "Signs for 'BAMAOY' and 'Momentum Bank' are mounted on wooden walls.",
+            "There’s a trash can with a metal lid near the bottom right corner."
+          ],
+          "hints": [
+            "There's a person waiting to be served.",
+            "What is on the counter? Look for food and drink items.",
+            "The queue shows many people are present."
+          ],
+          "reference_answers": [
+            "A bar counter in a restaurant. There are chips, glasses, and bottles. People are standing behind it. A red tap is on the right. The ceiling has lights and pipes. Signs for 'BAMAOY' and 'Momentum Bank' are on the wall.",
+            "This is an indoor restaurant bar area with a curved counter. Bags of chips and drinking glasses sit on top, while bottles and condiment dispensers are arranged near a sink. A red beer tap stands out on the right. The ceiling has exposed pipes and hanging lamps. In the background, shelves hold books and magazines, and signs for 'BAMAOY' and 'Momentum Bank' hang from wooden walls."
+          ],
+          "id": "restaurant--morning-rush-at-the-counter",
+          "image": {
+            "file": "restaurant--morning-rush-at-the-counter.jpg",
+            "url": "https://live.staticflickr.com/5274/14328029831_006a30ec08_b.jpg",
+            "credit": "shankar s.",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/77742560@N06/14328029831",
+            "provider": "openverse"
+          },
+          "rejected_urls": [],
+          "match_quality": "good"
+        },
+        {
+          "title": "Waiter in an upscale restaurant",
+          "intro": "You've just entered a sophisticated restaurant. The space feels warm and inviting.",
+          "difficulty": "intermediate",
+          "image_query": "restaurant waiter carrying plates to table group of people",
+          "key_facts": [
+            "A waiter wearing a black vest and white apron walks through the dining area.",
+            "Tables are set with white tablecloths, glasses, and cutlery.",
+            "Large windows reveal an outdoor view of greenery and buildings.",
+            "The restaurant features glass partitions and modern lighting fixtures.",
+            "Framed artwork hangs on the walls.",
+            "A tall glass structure divides the space into sections.",
+            "The interior has a mix of dark wood and metallic elements.",
+            "The atmosphere is elegant and calm."
+          ],
+          "hints": [
+            "There's someone carrying dishes to customers.",
+            "What is being served? Check the food items.",
+            "Look at the background for the kitchen."
+          ],
+          "reference_answers": [
+            "Simple (A2): There is a waiter in the restaurant. He wears a black vest and white apron. Tables have white tablecloths. The room has big windows. It looks nice and clean.",
+            "Fluent (C1): As you enter this upscale dining establishment, the modern interior design immediately catches your eye with its glass partitions and warm lighting. A waiter in formal attire moves through the space, while neatly set tables with crisp linens and polished glassware suggest a high-end experience. The large windows frame an outdoor view of lush greenery and city buildings, enhancing the sophisticated ambiance."
+          ],
+          "id": "restaurant--waiter-serving-lunch",
+          "image": {
+            "file": "restaurant--waiter-serving-lunch.jpg",
+            "credit": "Wonderlane",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/71401718@N00/8118397841",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Chef preparing dishes",
+          "intro": "You've just walked into a restaurant kitchen and see several chefs working.",
+          "difficulty": "advanced",
+          "image_query": "professional chef kitchen station cooking with vegetables",
+          "key_facts": [
+            "Several male chefs work in a busy restaurant kitchen.",
+            "They wear dark uniforms and striped headscarves.",
+            "The counter has stainless steel surfaces.",
+            "Industrial lighting shines over the workspace.",
+            "One chef handles ingredients at the counter.",
+            "A person on the right interacts with staff.",
+            "Greenery is visible through the window.",
+            "Shelves hold stacked plates and kitchen tools."
+          ],
+          "hints": [
+            "There's an expert preparing food.",
+            "What specific action is happening? Check his tools and materials.",
+            "Note any technical terms or signs on the walls."
+          ],
+          "reference_answers": [
+            "The chefs work in a kitchen. They wear dark clothes and headscarves. There is a stainless steel counter. One chef cuts vegetables. Another person talks to the staff. The kitchen has bright lights.",
+            "In this bustling restaurant kitchen, multiple chefs are actively preparing food while wearing matching uniforms and striped headscarves. Stainless steel surfaces dominate the workspace, reflecting the overhead industrial lighting that illuminates every corner of the area. One chef is meticulously slicing ingredients on a counter, while another staff member interacts with someone at the counter. The background reveals lush greenery outside the window, contrasting with the organized chaos of the kitchen where shelves are lined with stacked plates and cooking tools."
+          ],
+          "id": "restaurant--chef-preparing-dishes",
+          "image": {
+            "file": "restaurant--chef-preparing-dishes.jpg",
+            "credit": "PattayaPatrol",
+            "license": "by-sa",
+            "source_page": "https://commons.wikimedia.org/w/index.php?curid=194380644",
+            "provider": "openverse"
+          },
+          "match_quality": "good"
+        },
+        {
+          "title": "Traditional South Indian Meal",
+          "intro": "You've just sat down at a casual Indian restaurant to enjoy authentic local cuisine.",
+          "difficulty": "advanced",
+          "image_query": "traditional restaurant table setting cultural food",
+          "key_facts": [
+            "A large, cone-shaped dosa sits on a metal tray.",
+            "A mound of spiced rice is served on another plate.",
+            "Three small bowls contain chutney and sambar sauces.",
+            "The setting features wooden tables and casual seating.",
+            "A napkin with the restaurant name 'Amitabh' is placed under the plates.",
+            "Background shows a counter with kitchen equipment and other patrons."
+          ],
+          "hints": [
+            "There's someone experiencing cultural food.",
+            "What kind of setting is this? Look for decor and table arrangement.",
+            "Note any traditional clothing or artifacts."
+          ],
+          "reference_answers": [
+            "Simple (A2): There is a big dosa on the table. It is yellow and cone-shaped. There is rice too. Small bowls of sauce are next to it. This is in an Indian restaurant.",
+            "Fluent (C1): Served at a casual eatery, this meal features a towering dosa—a traditional South Indian pancake—paired with spiced rice. Accompanied by three small containers of chutney and sambar, the presentation reflects regional culinary heritage. The setting, with its wooden tables and open kitchen view, suggests an authentic street food experience."
+          ],
+          "id": "restaurant--cultural-dining-experience",
+          "image": {
+            "file": "restaurant--cultural-dining-experience.jpg",
+            "credit": "Jennifer Kumar",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/93924260@N00/5508783862",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        }
+      ]
+    },
+    {
+      "topic": "supermarket",
+      "topic_id": "supermarket",
+      "scenarios": [
+        {
+          "title": "Walmart Checkout with Children",
+          "intro": "You just walked into the brightly lit Walmart store and are now at the checkout counter.",
+          "difficulty": "advanced",
+          "image_query": "busy supermarket checkout counter with multiple people waiting, cash register, shopping bags, customer frustration expressions",
+          "key_facts": [
+            "A cashier is scanning items at a blue checkout station.",
+            "Two children sit in shopping carts behind their mother.",
+            "Several white plastic bags with the Walmart logo are on the conveyor belt.",
+            "The cashier wears glasses and a red sweater under a dark jacket.",
+            "Shelves in the background hold various grocery products.",
+            "A sign above reads 'Low prices. Every day.'",
+            "The checkout area has multiple lanes with computer screens.",
+            "One child is wearing purple boots and holding a toy."
+          ],
+          "hints": [
+            "What can you see happening at the cash register?",
+            "When did this line form? Describe the cashier's actions.",
+            "How do the shoppers look? What does 'Sale' mean here?"
+          ],
+          "reference_answers": [
+            "Simple: A woman and two kids are at the Walmart checkout. The cashier is scanning items. Bags are on the conveyor belt. Shelves have food behind them. It’s busy but calm.",
+            "Fluent: At a bustling Walmart, a mother with her two young children waits at the checkout counter as the cashier scans their groceries. Several white bags bearing the Walmart logo roll along the conveyor belt. Behind them, shelves are stocked with everyday items like cereal and snacks. The store is well-lit and organized, despite being busy during shopping hours."
+          ],
+          "id": "supermarket--checkout-line-chaos",
+          "image": {
+            "file": "supermarket--checkout-line-chaos.jpg",
+            "credit": "Walmart Corporate",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/50128414@N05/5684720360",
+            "provider": "openverse"
+          },
+          "match_quality": "partial"
+        },
+        {
+          "title": "Supermarket Vegetable Display",
+          "intro": "You walk into the produce aisle and see fresh vegetables neatly arranged for sale.",
+          "difficulty": "intermediate",
+          "image_query": "supermarket fresh produce section, colorful fruits, customer picking apples, wooden crates, price tags",
+          "key_facts": [
+            "A bunch of red tomatoes still on their vine is in the front of the display.",
+            "Behind them are several long green cucumbers stacked in rows.",
+            "A small green label on the tomatoes says 'Good Old Fashioned Great Tasting Tomatoes'.",
+            "The vegetables are placed in a black plastic tray.",
+            "A yellow price tag shows the cost as 2.50.",
+            "The lighting is bright and even, typical of a supermarket aisle."
+          ],
+          "hints": [
+            "What fruits can you see? How is the price shown?",
+            "Where are the apples stored?",
+            "Is there any text on the signs? Describe the woman's action."
+          ],
+          "reference_answers": [
+            "Simple: Red tomatoes on a vine. Green cucumbers behind them. A green label says 'Great Tasting Tomatoes'. Price is 2.50. Bright lights in the store.",
+            "Fluent: Fresh red tomatoes, still attached to their vine, are prominently displayed in front of neatly stacked green cucumbers. A small green sticker on the tomatoes reads 'Good Old Fashioned Great Tasting Tomatoes', and a yellow price tag indicates 2.50. The produce is arranged in a black tray under bright supermarket lighting."
+          ],
+          "id": "supermarket--fruit-stand-display",
+          "image": {
+            "file": "supermarket--fruit-stand-display.jpg",
+            "credit": "Simon_sees",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/39551170@N02/25256027486",
+            "provider": "openverse"
+          },
+          "match_quality": "good"
+        },
+        {
+          "title": "Self-Checkout Kiosks in Supermarket",
+          "intro": "You just walked into a self-checkout area of a supermarket.",
+          "difficulty": "beginner",
+          "image_query": "supermarket self-checkout area, containers of rice, plastic bags, price tags, shopping cart",
+          "key_facts": [
+            "Several green and black self-checkout kiosks are lined up in a row.",
+            "Each kiosk has a screen, a tray for items, and a bag dispenser.",
+            "Signs with Japanese text explain that the service location has changed.",
+            "One sign shows 'POLYTISSUES' on a shelf behind a kiosk.",
+            "The floor is tiled with light-colored tiles.",
+            "White plastic bags are hanging from dispensers at each station.",
+            "Some kiosks have orange handles or buttons.",
+            "A red arrow points to the left on a sign."
+          ],
+          "hints": [
+            "What is in the containers? How much does it cost?",
+            "Where are the price tags attached?",
+            "Is there someone shopping here now? Describe what they're doing."
+          ],
+          "reference_answers": [
+            "This is a supermarket self-checkout area. There are green machines with screens and trays. Each machine has a bag dispenser. Signs in Japanese explain things. One sign says 'POLYTISSUES'. The floor is tiled. Bags hang from the machines. Some have orange buttons.",
+            "You’re in a modern supermarket’s self-checkout zone, featuring sleek green kiosks equipped with touchscreens and item trays. Each station includes an automatic bag dispenser and has distinctive orange handles or buttons for easy use. Japanese signs explain service changes, including one pointing left. A shelf behind a machine displays 'POLYTISSUES'. The area is clean, tiled, and designed for quick checkout."
+          ],
+          "id": "supermarket--bulk-foods-section",
+          "image": {
+            "file": "supermarket--bulk-foods-section.jpg",
+            "credit": "CoCreatr",
+            "license": "by-sa",
+            "source_page": "https://www.flickr.com/photos/22746936@N02/6249298592",
+            "provider": "openverse"
+          },
+          "match_quality": "good"
+        },
+        {
+          "title": "Supermarket Aisle with Asian Snacks",
+          "intro": "You just walked into a brightly lit supermarket aisle filled with colorful snack products.",
+          "difficulty": "intermediate",
+          "image_query": "supermarket sale shelves discount signs",
+          "key_facts": [
+            "A long aisle runs between two shelves packed with packaged snacks and foods.",
+            "The floor has a red-and-white checkered tile pattern.",
+            "Shelves are stocked with boxes, jars, and bags of various Asian-style treats.",
+            "A single shopper stands in the middle of the aisle holding a green shopping basket.",
+            "Bright fluorescent lights illuminate the ceiling overhead.",
+            "Some shelves have pink price tags or small signs attached.",
+            "Products include cookies, nuts, and dried fruits with visible Chinese characters."
+          ],
+          "hints": [
+            "What does '50% OFF' mean? Where is the sale sign located?",
+            "How many people are in the scene? Describe the man's action.",
+            "What types of items are on clearance here?"
+          ],
+          "reference_answers": [
+            "A2: A person is in a supermarket aisle. There are many snacks on both sides. The floor is red and white checkered. The lights are bright. Some items have Chinese writing. She has a green basket.",
+            "C1: You’re standing in an Asian snack aisle of a supermarket, flanked by shelves overflowing with packaged goods like cookies, nuts, and dried fruits — many labeled in Chinese characters. A shopper holds a green basket as they browse. The floor is checkered red and white tile under bright fluorescent lighting, creating a clean, commercial atmosphere."
+          ],
+          "id": "supermarket--discount-sale-zone",
+          "image": {
+            "file": "supermarket--discount-sale-zone.jpg",
+            "url": "https://live.staticflickr.com/2484/3989766534_1d12e3a612_b.jpg",
+            "credit": "vauvau",
+            "license": "by",
+            "source_page": "https://www.flickr.com/photos/98193606@N00/3989766534",
+            "provider": "openverse"
+          },
+          "rejected_urls": [],
+          "match_quality": "good"
+        }
+      ]
+    }
+  ]
+}
