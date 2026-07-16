@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Python
+tools/.venv/
+__pycache__/
+*.pyc
+.env
+
+# Pipeline artifacts (regenerable; seed pack is committed under PicTalk/Resources/SeedPack)
+tools/out/
+tools/downloads/
