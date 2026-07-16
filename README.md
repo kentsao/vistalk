@@ -37,6 +37,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python bench_models.py                 # A/B qwen3-vl 4b vs 8b on this machine
 .venv/bin/python gen_scenarios.py --all          # generate scenario JSON per topic
 .venv/bin/python fetch_images.py --all           # fetch openly-licensed images per scenario
+.venv/bin/python reground_facts.py --all         # vision pass: align key facts to the real photos
 .venv/bin/python build_pack.py                   # bundle into PicTalk/Resources/SeedPack
 ```
 

@@ -53,6 +53,7 @@ Runs on the Mac to pre-build the seed pack shipped with the app:
 ```
 gen_scenarios.py  --all      # qwen3-vl generates scenarios as structured JSON
 fetch_images.py   --all      # licensed images: Openverse (keyless) / Wikimedia / Pexels
+reground_facts.py --all      # vision pass: rewrite key facts to match the REAL photo
 build_pack.py                # validate + bundle into PicTalk/Resources/SeedPack
 bench_models.py              # A/B 4b vs 8b on graded assessment cases
 ```

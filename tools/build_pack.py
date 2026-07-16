@@ -41,6 +41,12 @@ def main() -> None:
             if not sc.get("image") or not img_src.exists():
                 problems.append(f"{sc['id']}: no image — run fetch_images.py")
                 continue
+            if not sc.get("match_quality"):
+                problems.append(f"{sc['id']}: not re-grounded — run reground_facts.py")
+                continue
+            if sc["match_quality"] == "poor":
+                problems.append(f"{sc['id']}: image is a poor match — refetch or regenerate")
+                continue
             shutil.copyfile(img_src, img_out / img_src.name)
             kept.append(sc)
             n_scenarios += 1
