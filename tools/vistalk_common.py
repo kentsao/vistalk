@@ -1,7 +1,7 @@
-"""Shared config, Ollama client helpers, and prompts for the PicTalk content pipeline.
+"""Shared config, Ollama client helpers, and prompts for the Vistalk content pipeline.
 
 The prompts here are the source of truth; the Swift app mirrors them
-(see PicTalk/Services/). Keep changes in sync.
+(see Vistalk/Services/). Keep changes in sync.
 """
 from __future__ import annotations
 
@@ -15,15 +15,15 @@ from typing import Any, Optional
 import httpx
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-# Default chosen by bench_models.py results; override with PICTALK_MODEL.
-CHAT_MODEL = os.environ.get("PICTALK_MODEL", "qwen3-vl:8b")
-EMBED_MODEL = os.environ.get("PICTALK_EMBED_MODEL", "nomic-embed-text")
+# Default chosen by bench_models.py results; override with VISTALK_MODEL.
+CHAT_MODEL = os.environ.get("VISTALK_MODEL", "qwen3-vl:8b")
+EMBED_MODEL = os.environ.get("VISTALK_EMBED_MODEL", "nomic-embed-text")
 
 TOOLS_DIR = Path(__file__).resolve().parent
 OUT_DIR = TOOLS_DIR / "out"
 SCENARIOS_DIR = OUT_DIR / "scenarios"
 IMAGES_DIR = OUT_DIR / "images"
-SEED_PACK_DIR = TOOLS_DIR.parent / "PicTalk" / "Resources" / "SeedPack"
+SEED_PACK_DIR = TOOLS_DIR.parent / "Vistalk" / "Resources" / "SeedPack"
 
 TOPIC_GROUPS = [
     "coffee shop",

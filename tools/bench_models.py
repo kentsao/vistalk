@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from pictalk_common import (
+from vistalk_common import (
     ASSESSMENT_SCHEMA, assessment_messages, chat, tokens_per_second,
 )
 
@@ -129,7 +129,7 @@ def main() -> None:
             print(f"    fixes:   {fixes[:130] or '(none)'}")
 
     out = json.dumps(report, indent=2, ensure_ascii=False)
-    from pictalk_common import OUT_DIR
+    from vistalk_common import OUT_DIR
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "bench_report.json").write_text(out)
     print(f"\n[bench] full report: {OUT_DIR / 'bench_report.json'}")

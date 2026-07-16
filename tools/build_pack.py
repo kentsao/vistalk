@@ -2,8 +2,8 @@
 """Bundle generated scenarios + fetched images into the app's seed content pack.
 
 Validates every scenario, copies images, and writes:
-  PicTalk/Resources/SeedPack/pack.json
-  PicTalk/Resources/SeedPack/images/<scenario-id>.jpg
+  Vistalk/Resources/SeedPack/pack.json
+  Vistalk/Resources/SeedPack/images/<scenario-id>.jpg
 
 Usage: python build_pack.py
 """
@@ -15,7 +15,7 @@ from datetime import date
 
 from PIL import Image
 
-from pictalk_common import IMAGES_DIR, SCENARIOS_DIR, SEED_PACK_DIR
+from vistalk_common import IMAGES_DIR, SCENARIOS_DIR, SEED_PACK_DIR
 
 MAX_SIDE = 1280  # keep the app bundle lean
 
@@ -63,7 +63,7 @@ def main() -> None:
 
     manifest = {
         "format_version": 1,
-        "name": "PicTalk Seed Pack",
+        "name": "Vistalk Seed Pack",
         "language": "en",
         "built": date.today().isoformat(),
         "topics": topics,

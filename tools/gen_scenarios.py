@@ -12,7 +12,7 @@ import argparse
 import copy
 import json
 
-from pictalk_common import (
+from vistalk_common import (
     CHAT_MODEL, SCENARIOS_DIR, TOPIC_GROUPS, chat_json, slugify,
 )
 

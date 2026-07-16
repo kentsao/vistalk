@@ -1,4 +1,4 @@
-# PicTalk architecture
+# Vistalk architecture
 
 Local-first English learning by describing pictures. All user data and all AI
 inference stay on the user's devices.
@@ -54,11 +54,11 @@ Runs on the Mac to pre-build the seed pack shipped with the app:
 gen_scenarios.py  --all      # qwen3-vl generates scenarios as structured JSON
 fetch_images.py   --all      # licensed images: Openverse (keyless) / Wikimedia / Pexels
 reground_facts.py --all      # vision pass: rewrite key facts to match the REAL photo
-build_pack.py                # validate + bundle into PicTalk/Resources/SeedPack
+build_pack.py                # validate + bundle into Vistalk/Resources/SeedPack
 bench_models.py              # A/B 4b vs 8b on graded assessment cases
 ```
 
-Prompts in `tools/pictalk_common.py` are the source of truth; the Swift services
+Prompts in `tools/vistalk_common.py` are the source of truth; the Swift services
 mirror them.
 
 ## Licensing note

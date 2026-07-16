@@ -1,4 +1,4 @@
-# PicTalk
+# Vistalk
 
 Local-first language learning for iPhone and Mac: look at a picture, describe it in
 English (typed or spoken), and get scored, corrected, and rewritten like a native
@@ -24,7 +24,7 @@ speaker — with **all data and all AI inference staying on your own devices**.
 ## Repo layout
 
 ```
-PicTalk/   Xcode project (SwiftUI, iOS + macOS multiplatform)
+Vistalk/   Xcode project (SwiftUI, iOS + macOS multiplatform)
 tools/     Python content pipeline (scenario generation, image fetching, benchmarks)
 docs/      Architecture notes
 ```
@@ -38,7 +38,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python gen_scenarios.py --all          # generate scenario JSON per topic
 .venv/bin/python fetch_images.py --all           # fetch openly-licensed images per scenario
 .venv/bin/python reground_facts.py --all         # vision pass: align key facts to the real photos
-.venv/bin/python build_pack.py                   # bundle into PicTalk/Resources/SeedPack
+.venv/bin/python build_pack.py                   # bundle into Vistalk/Resources/SeedPack
 ```
 
 Requires Ollama running locally (`ollama serve`) with the models pulled:

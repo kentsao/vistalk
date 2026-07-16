@@ -22,7 +22,7 @@ import json
 
 from PIL import Image
 
-from pictalk_common import IMAGES_DIR, SCENARIOS_DIR, chat_json
+from vistalk_common import IMAGES_DIR, SCENARIOS_DIR, chat_json
 
 MAX_SIDE = 1024  # full-res photos explode into thousands of vision tokens
 

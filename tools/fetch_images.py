@@ -26,12 +26,12 @@ from typing import Optional
 
 import httpx
 
-from pictalk_common import IMAGES_DIR, SCENARIOS_DIR
+from vistalk_common import IMAGES_DIR, SCENARIOS_DIR
 
-UA = {"User-Agent": "PicTalk-content-pipeline/0.1 (personal language-learning app)"}
+UA = {"User-Agent": "Vistalk-content-pipeline/0.1 (personal language-learning app)"}
 
 
-def search_openverse(query: str) -> Optional[dict]:
+def search_openverse(query: str) -> list[dict]:
     r = httpx.get(
         "https://api.openverse.org/v1/images/",
         params={
@@ -42,19 +42,19 @@ def search_openverse(query: str) -> Optional[dict]:
         headers=UA, timeout=30.0,
     )
     r.raise_for_status()
-    for item in r.json().get("results", []):
-        if item.get("url"):
-            return {
-                "url": item["url"],
-                "credit": item.get("creator") or "unknown",
-                "license": item.get("license", ""),
-                "source_page": item.get("foreign_landing_url", ""),
-                "provider": "openverse",
-            }
-    return None
+    return [
+        {
+            "url": item["url"],
+            "credit": item.get("creator") or "unknown",
+            "license": item.get("license", ""),
+            "source_page": item.get("foreign_landing_url", ""),
+            "provider": "openverse",
+        }
+        for item in r.json().get("results", []) if item.get("url")
+    ]
 
 
-def search_wikimedia(query: str) -> Optional[dict]:
+def search_wikimedia(query: str) -> list[dict]:
     r = httpx.get(
         "https://commons.wikimedia.org/w/api.php",
         params={
@@ -67,39 +67,41 @@ def search_wikimedia(query: str) -> Optional[dict]:
     )
     r.raise_for_status()
     pages = (r.json().get("query") or {}).get("pages") or {}
+    out = []
     for page in pages.values():
         info = (page.get("imageinfo") or [{}])[0]
         if info.get("thumburl"):
             meta = info.get("extmetadata") or {}
-            return {
+            out.append({
                 "url": info["thumburl"],
                 "credit": (meta.get("Artist") or {}).get("value", "unknown"),
                 "license": (meta.get("LicenseShortName") or {}).get("value", ""),
                 "source_page": info.get("descriptionurl", ""),
                 "provider": "wikimedia",
-            }
-    return None
+            })
+    return out
 
 
-def search_pexels(query: str) -> Optional[dict]:
+def search_pexels(query: str) -> list[dict]:
     key = os.environ.get("PEXELS_API_KEY")
     if not key:
-        return None
+        return []
     r = httpx.get(
         "https://api.pexels.com/v1/search",
         params={"query": query, "per_page": 5, "orientation": "landscape"},
         headers={"Authorization": key, **UA}, timeout=30.0,
     )
     r.raise_for_status()
-    for photo in r.json().get("photos", []):
-        return {
+    return [
+        {
             "url": photo["src"]["large"],
             "credit": photo.get("photographer", "unknown"),
             "license": "Pexels License",
             "source_page": photo.get("url", ""),
             "provider": "pexels",
         }
-    return None
+        for photo in r.json().get("photos", [])
+    ]
 
 
 PROVIDERS = {
@@ -138,6 +140,29 @@ def query_candidates(image_query: str, topic: str) -> list[str]:
     return out
 
 
+def reset_poor_matches(pack_path: Path) -> int:
+    """Reject the current image of every 'poor' scenario so the next fetch
+    finds a different one, and clear its grounding for a fresh vision pass."""
+    pack = json.loads(pack_path.read_text())
+    n = 0
+    for sc in pack["scenarios"]:
+        if sc.get("match_quality") != "poor":
+            continue
+        rejected = set(sc.get("rejected_urls", []))
+        img = sc.pop("image", None) or {}
+        for key in ("url", "source_page"):
+            if img.get(key):
+                rejected.add(img[key])
+        sc["rejected_urls"] = sorted(rejected)
+        sc.pop("match_quality", None)
+        (IMAGES_DIR / f"{sc['id']}.jpg").unlink(missing_ok=True)
+        n += 1
+        print(f"[img] {sc['id']}: poor match — will fetch a different image")
+    if n:
+        pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False))
+    return n
+
+
 def fetch_for_pack(pack_path: Path, provider_order: list[str]) -> None:
     pack = json.loads(pack_path.read_text())
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -147,22 +172,26 @@ def fetch_for_pack(pack_path: Path, provider_order: list[str]) -> None:
         if img_path.exists() and sc.get("image"):
             print(f"[img] {sc['id']}: already fetched, skipping")
             continue
+        rejected = set(sc.get("rejected_urls", []))
         hit = data = None
         for query in query_candidates(sc["image_query"], pack["topic"]):
             for name in provider_order:
                 try:
-                    hit = PROVIDERS[name](query)
-                    if hit:
-                        data = download_image(hit["url"])
-                        if data:
-                            break
-                        print(f"[img] {sc['id']}: {name} result for {query!r} "
-                              "was not a usable image, continuing")
-                        hit = None
+                    candidates = PROVIDERS[name](query)
                 except httpx.HTTPError as e:
                     print(f"[img] {sc['id']}: {name} failed ({e}), trying next provider")
-                    hit = None
-            if data:
+                    continue
+                for cand in candidates:
+                    if cand["url"] in rejected or cand.get("source_page") in rejected:
+                        continue
+                    data = download_image(cand["url"])
+                    if data:
+                        hit = cand
+                        break
+                    rejected.add(cand["url"])  # dead link / not an image
+                if hit:
+                    break
+            if hit:
                 break
             time.sleep(0.5)
         if not data:
@@ -171,11 +200,13 @@ def fetch_for_pack(pack_path: Path, provider_order: list[str]) -> None:
         img_path.write_bytes(data)
         sc["image"] = {
             "file": img_path.name,
+            "url": hit["url"],
             "credit": hit["credit"],
             "license": hit["license"],
             "source_page": hit["source_page"],
             "provider": hit["provider"],
         }
+        sc["rejected_urls"] = sorted(rejected)
         changed = True
         print(f"[img] {sc['id']}: {len(data)//1024} KB from {hit['provider']} "
               f"({hit['license']})")
@@ -190,6 +221,8 @@ def main() -> None:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--provider", default="openverse", choices=PROVIDERS,
                     help="preferred provider (others are used as fallback)")
+    ap.add_argument("--retry-poor", action="store_true",
+                    help="replace images that reground_facts.py rated 'poor'")
     args = ap.parse_args()
 
     order = [args.provider] + [p for p in PROVIDERS if p != args.provider]
@@ -198,6 +231,8 @@ def main() -> None:
     if not packs:
         ap.error("pass --topic or --all")
     for p in packs:
+        if args.retry_poor:
+            reset_poor_matches(p)
         fetch_for_pack(p, order)
 
 
