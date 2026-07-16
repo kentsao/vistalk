@@ -17,19 +17,39 @@ from __future__ import annotations
 
 import argparse
 import base64
+import io
 import json
+
+from PIL import Image
 
 from pictalk_common import IMAGES_DIR, SCENARIOS_DIR, chat_json
 
+MAX_SIDE = 1024  # full-res photos explode into thousands of vision tokens
+
+
+def image_b64_downscaled(path) -> str:
+    img = Image.open(path).convert("RGB")
+    img.thumbnail((MAX_SIDE, MAX_SIDE))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    return base64.b64encode(buf.getvalue()).decode()
+
 SYSTEM = """\
 You maintain scenarios for a picture-description English learning app. A learner
-will be shown THIS image and the scenario intro, then asked to describe the
-picture. You are given the scenario's draft key facts, which were written before
-the image existed.
+will be shown THIS image plus a short intro, then asked to describe the picture.
+The draft title, intro, and key facts were written before the image existed, so
+the scenario must be adapted to the real image.
 
 Look at the image and produce:
-- match_quality: how well the image fits the intro and could support the
-  scenario ("good", "partial", or "poor" = wrong kind of scene entirely).
+- match_quality:
+    "good"    = image fits the draft intro as-is,
+    "partial" = image fits the TOPIC, but title/intro needed rewriting,
+    "poor"    = image cannot plausibly host any scenario for this topic.
+- title: keep the draft title if it fits the image, otherwise a new short
+  specific title for what the image shows.
+- intro: 1-2 sentences setting the scene for THIS image, second person
+  ("You just walked into..."). Must fit what the image shows. Do NOT describe
+  the picture's details — the learner must do that themselves.
 - key_facts: 5-8 short factual statements about what THIS image actually shows
   (people, objects, actions, atmosphere). Only include things clearly visible.
   Reuse draft facts that are true for this image; drop or replace the rest.
@@ -42,12 +62,15 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "match_quality": {"type": "string", "enum": ["good", "partial", "poor"]},
+        "title": {"type": "string"},
+        "intro": {"type": "string"},
         "key_facts": {"type": "array", "items": {"type": "string"},
                       "minItems": 5, "maxItems": 8},
         "reference_answers": {"type": "array", "items": {"type": "string"},
                               "minItems": 2, "maxItems": 2},
     },
-    "required": ["match_quality", "key_facts", "reference_answers"],
+    "required": ["match_quality", "title", "intro", "key_facts",
+                 "reference_answers"],
 }
 
 
@@ -63,22 +86,27 @@ def reground_pack(pack_path) -> None:
             print(f"[ground] {sc['id']}: already re-grounded "
                   f"({sc['match_quality']}), skipping")
             continue
-        b64 = base64.b64encode(img_path.read_bytes()).decode()
+        b64 = image_b64_downscaled(img_path)
         user = (
-            f"SCENARIO INTRO: {sc['intro']}\n"
+            f"TOPIC GROUP: {pack['topic']}\n"
+            f"DRAFT TITLE: {sc['title']}\n"
+            f"DRAFT INTRO: {sc['intro']}\n"
             "DRAFT KEY FACTS:\n" + "\n".join(f"- {f}" for f in sc["key_facts"])
         )
         result = chat_json(
             [{"role": "system", "content": SYSTEM},
              {"role": "user", "content": user}],
-            schema=SCHEMA, temperature=0.3, images_b64=[b64],
+            schema=SCHEMA, temperature=0.3, images_b64=[b64], num_ctx=8192,
         )
+        sc["title"] = result["title"]
+        sc["intro"] = result["intro"]
         sc["key_facts"] = result["key_facts"]
         sc["reference_answers"] = result["reference_answers"]
         sc["match_quality"] = result["match_quality"]
         changed = True
         print(f"[ground] {sc['id']}: match={result['match_quality']}, "
-              f"{len(result['key_facts'])} facts")
+              f"{len(result['key_facts'])} facts, title={result['title']!r}",
+              flush=True)
     if changed:
         pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False))
 

@@ -43,6 +43,7 @@ def chat(
     images_b64: Optional[list[str]] = None,
     timeout: float = 600.0,
     think: Optional[bool] = None,
+    num_ctx: Optional[int] = None,
 ) -> dict:
     """Call Ollama /api/chat (non-streaming). Returns the full response dict.
 
@@ -53,11 +54,14 @@ def chat(
     if images_b64:
         messages = [dict(m) for m in messages]
         messages[-1]["images"] = images_b64
+    options: dict[str, Any] = {"temperature": temperature}
+    if num_ctx:
+        options["num_ctx"] = num_ctx
     body: dict[str, Any] = {
         "model": model,
         "messages": messages,
         "stream": False,
-        "options": {"temperature": temperature},
+        "options": options,
     }
     if schema:
         body["format"] = schema

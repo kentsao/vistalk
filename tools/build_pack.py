@@ -10,11 +10,14 @@ Usage: python build_pack.py
 from __future__ import annotations
 
 import json
-import shutil
 import sys
 from datetime import date
 
+from PIL import Image
+
 from pictalk_common import IMAGES_DIR, SCENARIOS_DIR, SEED_PACK_DIR
+
+MAX_SIDE = 1280  # keep the app bundle lean
 
 REQUIRED = ["id", "title", "intro", "difficulty", "image_query",
             "key_facts", "hints", "reference_answers"]
@@ -47,7 +50,9 @@ def main() -> None:
             if sc["match_quality"] == "poor":
                 problems.append(f"{sc['id']}: image is a poor match — refetch or regenerate")
                 continue
-            shutil.copyfile(img_src, img_out / img_src.name)
+            img = Image.open(img_src).convert("RGB")
+            img.thumbnail((MAX_SIDE, MAX_SIDE))
+            img.save(img_out / img_src.name, format="JPEG", quality=85)
             kept.append(sc)
             n_scenarios += 1
         topics.append({
