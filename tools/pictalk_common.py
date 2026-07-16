@@ -42,6 +42,7 @@ def chat(
     temperature: float = 0.7,
     images_b64: Optional[list[str]] = None,
     timeout: float = 600.0,
+    think: Optional[bool] = None,
 ) -> dict:
     """Call Ollama /api/chat (non-streaming). Returns the full response dict.
 
@@ -60,15 +61,30 @@ def chat(
     }
     if schema:
         body["format"] = schema
+    if think is not None:
+        body["think"] = think
     resp = httpx.post(f"{OLLAMA_URL}/api/chat", json=body, timeout=timeout)
     resp.raise_for_status()
     return resp.json()
 
 
-def chat_json(messages: list[dict], schema: dict, **kw) -> dict:
-    """chat() + parse the structured-output content as JSON."""
-    data = chat(messages, schema=schema, **kw)
-    return json.loads(data["message"]["content"])
+def chat_json(messages: list[dict], schema: dict, retries: int = 3, **kw) -> dict:
+    """chat() + parse the structured-output content as JSON.
+
+    Retries on empty/invalid content — thinking-capable models occasionally
+    return an empty structured response.
+    """
+    last_err = None
+    for attempt in range(1, retries + 1):
+        data = chat(messages, schema=schema, **kw)
+        content = data["message"].get("content", "")
+        try:
+            return json.loads(content)
+        except json.JSONDecodeError as e:
+            last_err = e
+            print(f"[ollama] structured output invalid "
+                  f"(attempt {attempt}/{retries}, {len(content)} chars), retrying")
+    raise last_err
 
 
 def embed(texts: list[str], model: str = None) -> list[list[float]]:

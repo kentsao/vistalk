@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Optional
@@ -36,7 +37,6 @@ def search_openverse(query: str) -> Optional[dict]:
         params={
             "q": query,
             "license_type": "commercial",  # safest licenses only
-            "size": "medium,large",
             "page_size": 10,
         },
         headers=UA, timeout=30.0,
@@ -108,6 +108,35 @@ PROVIDERS = {
     "pexels": search_pexels,
 }
 
+IMAGE_MAGIC = (b"\xff\xd8", b"\x89PNG", b"GIF8", b"RIFF")  # jpeg/png/gif/webp
+MIN_BYTES = 15_000  # anything smaller is a thumbnail or an error page
+
+
+def download_image(url: str) -> Optional[bytes]:
+    data = httpx.get(url, headers=UA, timeout=60.0, follow_redirects=True).content
+    if len(data) < MIN_BYTES or not data.startswith(IMAGE_MAGIC):
+        return None
+    return data
+
+
+def query_candidates(image_query: str, topic: str) -> list[str]:
+    """Progressively simpler queries: generated queries are often too specific
+    for keyword search (long comma phrases), so relax until something hits."""
+    words = re.sub(r"[^\w\s]", " ", image_query).split()
+    cands = [
+        " ".join(words[:6]),
+        " ".join(words[:3]),
+        f"{topic} {words[0]}" if words else topic,
+        topic,
+    ]
+    seen, out = set(), []
+    for c in cands:
+        c = c.strip().lower()
+        if c and c not in seen:
+            seen.add(c)
+            out.append(c)
+    return out
+
 
 def fetch_for_pack(pack_path: Path, provider_order: list[str]) -> None:
     pack = json.loads(pack_path.read_text())
@@ -118,19 +147,27 @@ def fetch_for_pack(pack_path: Path, provider_order: list[str]) -> None:
         if img_path.exists() and sc.get("image"):
             print(f"[img] {sc['id']}: already fetched, skipping")
             continue
-        hit = None
-        for name in provider_order:
-            try:
-                hit = PROVIDERS[name](sc["image_query"])
-            except httpx.HTTPError as e:
-                print(f"[img] {sc['id']}: {name} failed ({e}), trying next provider")
-            if hit:
+        hit = data = None
+        for query in query_candidates(sc["image_query"], pack["topic"]):
+            for name in provider_order:
+                try:
+                    hit = PROVIDERS[name](query)
+                    if hit:
+                        data = download_image(hit["url"])
+                        if data:
+                            break
+                        print(f"[img] {sc['id']}: {name} result for {query!r} "
+                              "was not a usable image, continuing")
+                        hit = None
+                except httpx.HTTPError as e:
+                    print(f"[img] {sc['id']}: {name} failed ({e}), trying next provider")
+                    hit = None
+            if data:
                 break
-        if not hit:
+            time.sleep(0.5)
+        if not data:
             print(f"[img] {sc['id']}: NO IMAGE FOUND for query {sc['image_query']!r}")
             continue
-        data = httpx.get(hit["url"], headers=UA, timeout=60.0,
-                         follow_redirects=True).content
         img_path.write_bytes(data)
         sc["image"] = {
             "file": img_path.name,

@@ -68,12 +68,24 @@ CASES = [
 ]
 
 
-def run(model: str) -> list[dict]:
+def run(model: str, think: bool = None) -> list[dict]:
     rows = []
     for case in CASES:
         msgs = assessment_messages(case["key_facts"], case["intro"], case["answer"])
-        resp = chat(msgs, model=model, schema=ASSESSMENT_SCHEMA, temperature=0.2)
-        result = json.loads(resp["message"]["content"])
+        resp = result = None
+        for attempt in range(3):
+            resp = chat(msgs, model=model, schema=ASSESSMENT_SCHEMA,
+                        temperature=0.2, think=think)
+            content = resp["message"].get("content", "")
+            if content:
+                result = json.loads(content)
+                break
+            print(f"  {case['name']}: empty structured output "
+                  f"(attempt {attempt + 1}/3; note: think=False is not honored "
+                  "by qwen3-vl on ollama 0.31)")
+        if result is None:
+            print(f"  {case['name']:32s} SKIPPED (no valid output)")
+            continue
         rows.append({
             "case": case["name"],
             "expect": case["expect"],
@@ -93,12 +105,15 @@ def run(model: str) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--models", nargs="+", default=["qwen3-vl:4b", "qwen3-vl:8b"])
+    ap.add_argument("--no-think", action="store_true",
+                    help="disable thinking mode (latency test)")
     args = ap.parse_args()
 
+    think = False if args.no_think else None
     report = {}
     for model in args.models:
-        print(f"\n=== {model} ===")
-        report[model] = run(model)
+        print(f"\n=== {model} (think={think}) ===")
+        report[model] = run(model, think=think)
 
     print("\n=== side-by-side detail ===")
     for i, case in enumerate(CASES):

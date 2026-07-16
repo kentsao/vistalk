@@ -9,6 +9,7 @@ Output: tools/out/scenarios/<topic-slug>.json
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 
 from pictalk_common import (
@@ -78,12 +79,15 @@ SCENARIOS_SCHEMA = {
 
 def generate_topic(topic: str, count: int, model: str = None) -> dict:
     print(f"[gen] {topic!r}: generating {count} scenarios with {model or CHAT_MODEL} ...")
+    schema = copy.deepcopy(SCENARIOS_SCHEMA)
+    schema["properties"]["scenarios"]["minItems"] = count
+    schema["properties"]["scenarios"]["maxItems"] = count
     result = chat_json(
         [
             {"role": "system", "content": SCENARIO_SYSTEM_PROMPT},
             {"role": "user", "content": f"Topic group: {topic}\nNumber of scenarios: {count}"},
         ],
-        schema=SCENARIOS_SCHEMA,
+        schema=schema,
         model=model,
         temperature=0.9,
     )
