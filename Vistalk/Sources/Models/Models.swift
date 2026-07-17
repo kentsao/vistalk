@@ -35,6 +35,12 @@ final class Scenario {
     var referenceAnswers: [String]
     /// "seed" = bundled pack image; "user" = photo in UserPhotoStore.
     var origin: String = "seed"
+    /// Learner-supplied background info about the picture; treated as ground
+    /// truth by the vision and assessment agents (fixes wrong model facts).
+    var userContext: String = ""
+    /// Spaced review (gentle forgetting-curve schedule, see ReviewScheduler).
+    var reviewIntervalDays: Int = 0
+    var nextReviewAt: Date?
     var topic: TopicGroup?
     @Relationship(deleteRule: .cascade, inverse: \Attempt.scenario)
     var attempts: [Attempt] = []
@@ -59,6 +65,11 @@ final class Scenario {
     }
 
     var bestScore: Int? { attempts.map(\.overallScore).max() }
+
+    var isDueForReview: Bool {
+        guard let nextReviewAt else { return false }
+        return nextReviewAt <= .now
+    }
 
     var imageURL: URL? {
         if origin == "user" {

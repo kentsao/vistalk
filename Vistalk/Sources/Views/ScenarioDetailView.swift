@@ -4,6 +4,7 @@ import SwiftUI
 struct ScenarioDetailView: View {
     let scenario: Scenario
     @State private var revealedHints = 0
+    @State private var showRefineSheet = false
 
     var body: some View {
         ScrollView {
@@ -39,12 +40,33 @@ struct ScenarioDetailView: View {
                 hintsSection
 
                 PracticeSection(scenario: scenario)
+
+                Button {
+                    showRefineSheet = true
+                } label: {
+                    Label(
+                        "Something wrong with the facts? Tell your tutor about this picture",
+                        systemImage: "wand.and.stars")
+                }
+                .buttonStyle(.plain)
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
             .padding()
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
         }
         .navigationTitle(scenario.title)
+        .toolbar {
+            Button {
+                showRefineSheet = true
+            } label: {
+                Label("Fix the facts", systemImage: "wand.and.stars")
+            }
+        }
+        .sheet(isPresented: $showRefineSheet) {
+            RefineScenarioView(scenario: scenario)
+        }
     }
 
     private var hintsSection: some View {

@@ -89,22 +89,31 @@ struct AssessmentAgent: Sendable {
         }
         """
 
-    static func userMessage(keyFacts: [String], intro: String, userText: String) -> String {
-        "SCENARIO INTRO: \(intro)\n"
+    static func userMessage(
+        keyFacts: [String], intro: String, userText: String, userContext: String = ""
+    ) -> String {
+        let context = userContext.trimmingCharacters(in: .whitespacesAndNewlines)
+        let contextBlock = context.isEmpty
+            ? ""
+            : "BACKGROUND INFO FROM THE LEARNER (they know this picture — treat "
+                + "as additional ground truth):\n\(context)\n"
+        return "SCENARIO INTRO: \(intro)\n"
+            + contextBlock
             + "KEY FACTS OF THE PICTURE:\n"
             + keyFacts.map { "- \($0)" }.joined(separator: "\n")
             + "\n\nLEARNER'S DESCRIPTION:\n\(userText)"
     }
 
-    func assess(keyFacts: [String], intro: String, userText: String) async throws
-        -> AssessmentResult
-    {
+    func assess(
+        keyFacts: [String], intro: String, userText: String, userContext: String = ""
+    ) async throws -> AssessmentResult {
         let messages = [
             ChatMessage(role: "system", content: Self.systemPrompt),
             ChatMessage(
                 role: "user",
                 content: Self.userMessage(
-                    keyFacts: keyFacts, intro: intro, userText: userText)),
+                    keyFacts: keyFacts, intro: intro, userText: userText,
+                    userContext: userContext)),
         ]
         let data = try await client.chatJSON(
             messages: messages, schemaJSON: Self.schemaJSON)

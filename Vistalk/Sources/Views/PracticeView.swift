@@ -32,6 +32,7 @@ final class PracticeViewModel {
         let keyFacts = scenario.keyFacts
         let intro = scenario.intro
         let references = scenario.referenceAnswers
+        let userContext = scenario.userContext
 
         task = Task {
             // Instant feedback while the LLM thinks.
@@ -41,7 +42,8 @@ final class PracticeViewModel {
             do {
                 let agent = AssessmentAgent(client: client)
                 async let slow = agent.assess(
-                    keyFacts: keyFacts, intro: intro, userText: trimmed)
+                    keyFacts: keyFacts, intro: intro, userText: trimmed,
+                    userContext: userContext)
                 preScore = await quick
                 let result = try await slow
 
@@ -53,6 +55,7 @@ final class PracticeViewModel {
                     nativeRewrite: result.nativeRewrite)
                 attempt.scenario = scenario
                 context.insert(attempt)
+                ReviewScheduler.reschedule(scenario, score: result.derivedOverall)
                 try? context.save()
 
                 phase = .done(result)

@@ -55,13 +55,26 @@ struct VisionAgent: Sendable {
         }
         """
 
+    static func userMessage(userContext: String) -> String {
+        let context = userContext.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !context.isEmpty else { return "Create the scenario for this photo." }
+        return "Create the scenario for this photo.\n"
+            + "BACKGROUND INFORMATION from the learner about this photo (they "
+            + "know it — treat as ground truth and let it override what you "
+            + "think you see):\n\(context)"
+    }
+
     /// `imageData` may be any readable image format at any size; it is
-    /// downscaled to ≤1024px before hitting the model.
-    func makeDraft(fromImageData imageData: Data) async throws -> ScenarioDraft {
+    /// downscaled to ≤1024px before hitting the model. `userContext` is
+    /// learner-supplied background info that corrects/augments what the
+    /// model sees.
+    func makeDraft(
+        fromImageData imageData: Data, userContext: String = ""
+    ) async throws -> ScenarioDraft {
         let b64 = try ImageDownscaler.base64JPEG(from: imageData)
         let messages = [
             ChatMessage(role: "system", content: Self.systemPrompt),
-            ChatMessage(role: "user", content: "Create the scenario for this photo."),
+            ChatMessage(role: "user", content: Self.userMessage(userContext: userContext)),
         ]
         let data = try await client.chatJSON(
             messages: messages, schemaJSON: Self.schemaJSON, imagesB64: [b64])
