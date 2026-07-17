@@ -127,6 +127,21 @@ struct PracticeSection: View {
             }
         }
         .animation(.snappy, value: model.phase)
+        .onChange(of: model.phase) { _, newPhase in
+            switch newPhase {
+            case .done: SoundService.shared.play(.success)
+            case .failed: SoundService.shared.play(.error)
+            default: break
+            }
+        }
+        .sensoryFeedback(trigger: model.phase) { _, newPhase in
+            switch newPhase {
+            case .done: .success
+            case .failed: .error
+            case .scoring: .impact(weight: .light)
+            case .idle: nil
+            }
+        }
         .onChange(of: speech.transcript) {
             guard speech.isRecording else { return }
             text = mergeTranscript(
@@ -156,6 +171,7 @@ struct PracticeSection: View {
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("Check my English") {
+                    SoundService.shared.play(.tap)
                     if speech.isRecording { speech.stop() }
                     model.submit(
                         scenario: scenario, text: text,

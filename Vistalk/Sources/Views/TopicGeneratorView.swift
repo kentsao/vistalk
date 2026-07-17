@@ -138,8 +138,10 @@ struct TopicGeneratorView: View {
                 return
             }
             try context.save()
+            SoundService.shared.play(.success)
             dismiss()
         } catch {
+            SoundService.shared.play(.error)
             phase = .failed(error.localizedDescription)
         }
     }

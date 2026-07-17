@@ -18,6 +18,11 @@ struct ScenarioListView: View {
                         ScenarioCard(scenario: scenario)
                     }
                     .buttonStyle(.plain)
+                    .scrollTransition { content, phase in
+                        content
+                            .opacity(phase.isIdentity ? 1 : 0.35)
+                            .scaleEffect(phase.isIdentity ? 1 : 0.94)
+                    }
                 }
             }
             .padding()
@@ -29,32 +34,53 @@ struct ScenarioListView: View {
     }
 }
 
+/// Image-forward card: the photo IS the card, with a scrim carrying the
+/// title so imagery stays the hero (HIG: content first, chrome second).
 struct ScenarioCard: View {
     let scenario: Scenario
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ScenarioImage(url: scenario.imageURL)
-                .frame(height: 160)
-                .clipped()
-            VStack(alignment: .leading, spacing: 6) {
-                Text(scenario.title)
-                    .font(.headline)
-                    .lineLimit(1)
-                HStack {
-                    DifficultyBadge(difficulty: scenario.difficulty)
-                    Spacer()
-                    if let best = scenario.bestScore {
-                        Label("\(best)", systemImage: "star.fill")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
-                    }
+        ScenarioImage(url: scenario.imageURL)
+            .frame(height: 200)
+            .clipped()
+            .overlay(alignment: .bottomLeading) {
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.75)],
+                    startPoint: .center, endPoint: .bottom
+                )
+                .overlay(alignment: .bottomLeading) {
+                    Text(scenario.title)
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .shadow(radius: 2)
+                        .padding(12)
                 }
             }
-            .padding(12)
-        }
-        .background(.background.secondary, in: .rect(cornerRadius: 16))
-        .modifier(HoverLift())
+            .overlay(alignment: .topLeading) {
+                DifficultyBadge(difficulty: scenario.difficulty)
+                    .padding(10)
+            }
+            .overlay(alignment: .topTrailing) {
+                if scenario.isDueForReview {
+                    Label("Review", systemImage: "clock.fill")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: .capsule)
+                        .padding(10)
+                } else if let best = scenario.bestScore {
+                    Label("\(best)", systemImage: "star.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: .capsule)
+                        .padding(10)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 20))
+            .modifier(HoverLift())
     }
 }
 
