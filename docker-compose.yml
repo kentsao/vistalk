@@ -1,0 +1,39 @@
+# Vistalk content pipeline, containerized.
+#
+# This builds SCENARIO PACKS, not the app — the iOS/macOS app itself can only
+# be built with Xcode on a Mac. Use this if you want to regenerate content on
+# a Linux box or without touching your local Python.
+#
+#   docker compose up -d ollama
+#   docker compose exec ollama ollama pull qwen3-vl:4b-instruct
+#   docker compose run --rm pipeline gen_scenarios.py --all
+#   docker compose run --rm pipeline fetch_images.py --all
+#   docker compose run --rm pipeline reground_facts.py --all
+#   docker compose run --rm pipeline build_pack.py
+#
+# On Apple Silicon Macs, prefer running Ollama natively (Docker gets no GPU);
+# the pipeline container still works fine pointed at it:
+#   OLLAMA_URL=http://host.docker.internal:11434 docker compose run --rm pipeline ...
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+  pipeline:
+    build: ./tools
+    profiles: ["pipeline"]  # never starts implicitly with `up`
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      VISTALK_MODEL: ${VISTALK_MODEL:-qwen3-vl:4b-instruct}
+    volumes:
+      - ./tools/out:/app/out
+      - ./Vistalk/Resources/SeedPack:/Vistalk/Resources/SeedPack
+    depends_on:
+      - ollama
+
+volumes:
+  ollama-models:
