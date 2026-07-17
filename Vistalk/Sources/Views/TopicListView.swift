@@ -5,6 +5,8 @@ struct TopicListView: View {
     @Query(sort: \TopicGroup.name) private var topics: [TopicGroup]
     @Query private var allScenarios: [Scenario]
     @State private var showPhotoImport = false
+    @State private var showTopicGenerator = false
+    @State private var navPath = NavigationPath()
     @State private var topicToRename: TopicGroup?
     @State private var renameText = ""
 
@@ -13,13 +15,11 @@ struct TopicListView: View {
     private var dueCount: Int { allScenarios.count(where: \.isDueForReview) }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navPath) {
             ScrollView {
                 VStack(spacing: 16) {
                     if dueCount > 0 {
-                        NavigationLink {
-                            ReviewListView()
-                        } label: {
+                        NavigationLink(value: "review") {
                             ReviewBanner(dueCount: dueCount)
                         }
                         .buttonStyle(.plain)
@@ -47,6 +47,9 @@ struct TopicListView: View {
             .navigationDestination(for: TopicGroup.self) { topic in
                 ScenarioListView(topic: topic)
             }
+            .navigationDestination(for: String.self) { destination in
+                if destination == "review" { ReviewListView() }
+            }
             .alert(
                 "Rename topic",
                 isPresented: .constant(topicToRename != nil),
@@ -64,6 +67,11 @@ struct TopicListView: View {
             }
             .toolbar {
                 Button {
+                    showTopicGenerator = true
+                } label: {
+                    Label("New topic", systemImage: "sparkles")
+                }
+                Button {
                     showPhotoImport = true
                 } label: {
                     Label("Add photo", systemImage: "photo.badge.plus")
@@ -76,6 +84,18 @@ struct TopicListView: View {
             }
             .sheet(isPresented: $showPhotoImport) {
                 ImportPhotoView()
+            }
+            .sheet(isPresented: $showTopicGenerator) {
+                TopicGeneratorView()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .vistalkAddPhoto)) { _ in
+                showPhotoImport = true
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .vistalkNewTopic)) { _ in
+                showTopicGenerator = true
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .vistalkStartReview)) { _ in
+                if navPath.isEmpty { navPath.append("review") }
             }
             .overlay {
                 if topics.isEmpty {
@@ -115,23 +135,46 @@ struct TopicCard: View {
         }
         .padding()
         .background(.background.secondary, in: .rect(cornerRadius: 16))
+        .modifier(HoverLift())
     }
 }
 
 struct ProgressRing: View {
     let progress: Double
+    @State private var drawn: Double = 0
 
     var body: some View {
         ZStack {
             Circle()
                 .stroke(.quaternary, lineWidth: 5)
             Circle()
-                .trim(from: 0, to: progress)
+                .trim(from: 0, to: drawn)
                 .stroke(.tint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            Text("\(Int((progress * 100).rounded()))%")
+            Text("\(Int((drawn * 100).rounded()))%")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
                 .foregroundStyle(.secondary)
+                .contentTransition(.numericText())
         }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.8).delay(0.15)) { drawn = progress }
+        }
+        .onChange(of: progress) {
+            withAnimation(.easeOut(duration: 0.5)) { drawn = progress }
+        }
+    }
+}
+
+/// Lifts a card slightly on hover (macOS) — no-op on touch platforms.
+struct HoverLift: ViewModifier {
+    @State private var hovering = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(hovering ? 1.02 : 1)
+            .shadow(color: .black.opacity(hovering ? 0.14 : 0.05),
+                    radius: hovering ? 10 : 4, y: hovering ? 6 : 2)
+            .onHover { hovering = $0 }
+            .animation(.spring(response: 0.3, dampingFraction: 0.8), value: hovering)
     }
 }

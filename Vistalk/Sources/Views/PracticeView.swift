@@ -162,7 +162,7 @@ struct PracticeSection: View {
                         inputMode: usedVoice ? "voice" : "text",
                         context: context)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.beauty)
                 .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }
@@ -316,6 +316,7 @@ struct ScoreBar: View {
             Text("\(score)")
                 .font(.caption.monospacedDigit().weight(.semibold))
                 .frame(width: 30, alignment: .trailing)
+                .contentTransition(.numericText())
         }
     }
 }
