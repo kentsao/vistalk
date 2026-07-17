@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline-tests:
+    name: Content pipeline (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: tools/requirements*.txt
+      - name: Install dependencies
+        run: pip install -r tools/requirements.txt -r tools/requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest tools/tests/ -v
+
+  pipeline-image:
+    name: Pipeline Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t vistalk-pipeline ./tools
+      - name: Smoke test (imports resolve, CLIs answer --help)
+        run: |
+          docker run --rm vistalk-pipeline gen_scenarios.py --help
+          docker run --rm vistalk-pipeline fetch_images.py --help
+          docker run --rm vistalk-pipeline reground_facts.py --help
+          docker run --rm vistalk-pipeline -c "import build_pack; print('imports OK')"
+
+  app:
+    name: macOS/iOS app
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect Xcode project
+        id: detect
+        run: |
+          if [ -e "Vistalk/Vistalk.xcodeproj" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No Xcode project yet (milestone 2) — skipping app build."
+          fi
+      - name: Build and test (macOS target)
+        if: steps.detect.outputs.exists == 'true'
+        run: |
+          xcodebuild -project Vistalk/Vistalk.xcodeproj \
+            -scheme Vistalk -destination 'platform=macOS' \
+            build test | xcbeautify --renderer github-actions || \
+          xcodebuild -project Vistalk/Vistalk.xcodeproj \
+            -scheme Vistalk -destination 'platform=macOS' build test

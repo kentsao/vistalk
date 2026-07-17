@@ -128,7 +128,7 @@ def query_candidates(image_query: str, topic: str) -> list[str]:
     cands = [
         " ".join(words[:6]),
         " ".join(words[:3]),
-        f"{topic} {words[0]}" if words else topic,
+        f"{topic} {words[0]}" if words and words[0].lower() != topic.lower() else topic,
         topic,
     ]
     seen, out = set(), []
