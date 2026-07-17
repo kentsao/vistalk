@@ -25,10 +25,10 @@ The untrusted path is therefore *model server → app*. Handling:
 
 ## macOS
 
-- **App Sandbox** enabled (`Vistalk.entitlements`), with the single entitlement
-  `com.apple.security.network.client` — outgoing connections only. No server
-  socket, no file access outside the container, no device access (microphone
-  entitlement will be added with voice input in milestone 4).
+- **App Sandbox** enabled (`Vistalk.entitlements`), with exactly two
+  entitlements: `com.apple.security.network.client` (outgoing connections only)
+  and `com.apple.security.device.audio-input` (microphone for voice input). No
+  server socket, no file access outside the container.
 - **Hardened Runtime** enabled for Release builds (`flags=0x10002 adhoc,runtime`
   verified via `codesign -d -vv`). Debug builds disable it automatically because
   SwiftUI previews' debug dylib is incompatible — expected Xcode behavior.
@@ -43,6 +43,15 @@ The untrusted path is therefore *model server → app*. Handling:
 - **Local Network privacy prompt**: `NSLocalNetworkUsageDescription` explains
   exactly why the permission is requested (connecting to the user's own Mac).
 - iOS apps are always sandboxed; no extra entitlements are declared.
+
+## Voice input (both platforms)
+
+- Speech recognition runs with `requiresOnDeviceRecognition = true`: audio is
+  transcribed by the OS **on the device** and recognition fails rather than
+  falling back to Apple's servers. Raw audio is never stored, never uploaded,
+  and never sent to the model server — only the final text the learner submits.
+- `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`
+  state this plainly in the system permission prompts.
 
 ## Data at rest
 

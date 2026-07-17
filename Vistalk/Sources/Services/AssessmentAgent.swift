@@ -8,7 +8,7 @@ struct Correction: Codable, Hashable, Sendable {
 }
 
 /// Mirrors ASSESSMENT_SCHEMA in tools/vistalk_common.py (snake_case JSON).
-struct AssessmentResult: Codable, Sendable {
+struct AssessmentResult: Codable, Equatable, Sendable {
     let contentScore: Int
     let grammarScore: Int
     let vocabularyScore: Int

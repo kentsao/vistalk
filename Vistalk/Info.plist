@@ -14,5 +14,11 @@
 	     iPhone connects to the Mac's Ollama. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Vistalk connects to the AI model server (Ollama) running on your own Mac so that all language feedback stays on your local network — nothing is sent to the cloud.</string>
+	<!-- Voice input. Recognition is forced on-device
+	     (requiresOnDeviceRecognition); audio never leaves the device. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Vistalk uses the microphone so you can describe pictures by speaking. Audio is transcribed entirely on this device and never uploaded.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Vistalk transcribes your speech on-device so you can practice describing pictures out loud. Nothing is sent to Apple or any server.</string>
 </dict>
 </plist>
