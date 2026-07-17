@@ -4,12 +4,19 @@ struct SettingsView: View {
     @AppStorage(ModelConfig.baseURLKey) private var baseURL = ModelConfig.defaultBaseURL
     @AppStorage(ModelConfig.chatModelKey) private var chatModel = ModelConfig.defaultChatModel
     @AppStorage(ModelConfig.engineKey) private var engine = "ollama"
+    @AppStorage(SoundService.enabledKey) private var soundsEnabled = true
     @State private var probe: ProbeState = .unknown
 
     enum ProbeState { case unknown, checking, ok, unreachable }
 
     var body: some View {
         Form {
+            Section("Feel") {
+                Toggle("Interface sounds", isOn: $soundsEnabled)
+                Text("Soft synthesized taps and chimes on key actions. Haptics on iPhone follow the system setting.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             Section("Assessment engine") {
                 Picker("Engine", selection: $engine) {
                     Text("Ollama server").tag("ollama")

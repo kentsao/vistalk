@@ -38,6 +38,11 @@ struct TopicListView: View {
                                     Label("Rename…", systemImage: "pencil")
                                 }
                             }
+                            .scrollTransition { content, phase in
+                                content
+                                    .opacity(phase.isIdentity ? 1 : 0.35)
+                                    .scaleEffect(phase.isIdentity ? 1 : 0.94)
+                            }
                         }
                     }
                 }
@@ -110,31 +115,59 @@ struct TopicListView: View {
     }
 }
 
+/// Per-topic identity: SF Symbol + gradient, sized for glanceability.
+struct TopicTheme {
+    let symbol: String
+    let colors: [Color]
+
+    static func theme(for topicID: String) -> TopicTheme {
+        if topicID.hasPrefix("gen--") {
+            return .init(symbol: "sparkles", colors: [.purple, .indigo])
+        }
+        return switch topicID {
+        case "coffee-shop": .init(symbol: "cup.and.saucer.fill", colors: [.brown, .orange])
+        case "airport": .init(symbol: "airplane", colors: [.blue, .cyan])
+        case "supermarket": .init(symbol: "cart.fill", colors: [.green, .mint])
+        case "restaurant": .init(symbol: "fork.knife", colors: [.pink, .orange])
+        case "city-park": .init(symbol: "tree.fill", colors: [.green, .teal])
+        case "my-photos": .init(symbol: "photo.stack.fill", colors: [.indigo, .purple])
+        default: .init(symbol: "bubble.left.and.text.bubble.right.fill", colors: [.indigo, .teal])
+        }
+    }
+
+    var tile: some View {
+        RoundedRectangle(cornerRadius: 18)
+            .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .overlay {
+                Image(systemName: symbol)
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            }
+            .frame(width: 68, height: 68)
+    }
+}
+
 struct TopicCard: View {
     let topic: TopicGroup
 
-    private static let emoji: [String: String] = [
-        "coffee-shop": "☕️", "airport": "✈️", "supermarket": "🛒",
-        "restaurant": "🍽️", "city-park": "🌳", "my-photos": "📸",
-    ]
-
     var body: some View {
         HStack(spacing: 14) {
-            Text(Self.emoji[topic.topicID] ?? "🗣️")
-                .font(.system(size: 40))
+            TopicTheme.theme(for: topic.topicID).tile
             VStack(alignment: .leading, spacing: 4) {
                 Text(topic.name.capitalized)
-                    .font(.headline)
+                    .font(.title3.bold())
+                    .lineLimit(1)
                 Text("\(topic.scenarios.count) scenarios")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
             Spacer()
             ProgressRing(progress: topic.progress)
-                .frame(width: 40, height: 40)
+                .frame(width: 46, height: 46)
         }
-        .padding()
-        .background(.background.secondary, in: .rect(cornerRadius: 16))
+        .padding(16)
+        .background(.background.secondary, in: .rect(cornerRadius: 20))
         .modifier(HoverLift())
     }
 }

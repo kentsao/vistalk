@@ -80,7 +80,8 @@ struct ScenarioDetailView: View {
             }
             if revealedHints < scenario.hints.count {
                 Button {
-                    revealedHints += 1
+                    SoundService.shared.play(.reveal)
+                    withAnimation(.snappy) { revealedHints += 1 }
                 } label: {
                     Label(
                         revealedHints == 0
