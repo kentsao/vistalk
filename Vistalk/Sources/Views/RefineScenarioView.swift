@@ -40,7 +40,7 @@ struct RefineScenarioView: View {
                         Button("Regenerate facts & answers") {
                             Task { await regenerate() }
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.beauty)
                         .disabled(
                             contextText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }

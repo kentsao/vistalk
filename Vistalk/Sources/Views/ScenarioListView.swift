@@ -54,6 +54,7 @@ struct ScenarioCard: View {
             .padding(12)
         }
         .background(.background.secondary, in: .rect(cornerRadius: 16))
+        .modifier(HoverLift())
     }
 }
 

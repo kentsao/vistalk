@@ -75,7 +75,7 @@ struct ImportPhotoView: View {
         PhotosPicker(selection: $photoItem, matching: .images) {
             Label("Choose from Photos", systemImage: "photo.on.rectangle")
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.beauty)
         #if os(macOS)
             Button {
                 showFileImporter = true

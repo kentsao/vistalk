@@ -8,6 +8,30 @@ struct VistalkApp: App {
             RootView()
         }
         .modelContainer(for: [TopicGroup.self, Scenario.self, Attempt.self])
+        .commands {
+            CommandGroup(after: .newItem) {
+                Button("Add Photo…") {
+                    NotificationCenter.default.post(name: .vistalkAddPhoto, object: nil)
+                }
+                .keyboardShortcut("n", modifiers: [.command, .shift])
+                Button("New Topic…") {
+                    NotificationCenter.default.post(name: .vistalkNewTopic, object: nil)
+                }
+                .keyboardShortcut("t", modifiers: [.command, .shift])
+                Divider()
+                Button("Start Review") {
+                    NotificationCenter.default.post(name: .vistalkStartReview, object: nil)
+                }
+                .keyboardShortcut("r", modifiers: .command)
+            }
+        }
+
+        #if os(macOS)
+            Settings {
+                SettingsView()
+            }
+            .modelContainer(for: [TopicGroup.self, Scenario.self, Attempt.self])
+        #endif
     }
 }
 
