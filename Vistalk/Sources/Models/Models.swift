@@ -33,6 +33,8 @@ final class Scenario {
     var keyFacts: [String]
     var hints: [String]
     var referenceAnswers: [String]
+    /// "seed" = bundled pack image; "user" = photo in UserPhotoStore.
+    var origin: String = "seed"
     var topic: TopicGroup?
     @Relationship(deleteRule: .cascade, inverse: \Attempt.scenario)
     var attempts: [Attempt] = []
@@ -40,7 +42,8 @@ final class Scenario {
     init(
         scenarioID: String, title: String, intro: String, difficulty: String,
         imageFile: String, imageCredit: String, imageLicense: String,
-        keyFacts: [String], hints: [String], referenceAnswers: [String]
+        keyFacts: [String], hints: [String], referenceAnswers: [String],
+        origin: String = "seed"
     ) {
         self.scenarioID = scenarioID
         self.title = title
@@ -52,12 +55,16 @@ final class Scenario {
         self.keyFacts = keyFacts
         self.hints = hints
         self.referenceAnswers = referenceAnswers
+        self.origin = origin
     }
 
     var bestScore: Int? { attempts.map(\.overallScore).max() }
 
     var imageURL: URL? {
-        Bundle.main.url(
+        if origin == "user" {
+            return UserPhotoStore.url(for: imageFile)
+        }
+        return Bundle.main.url(
             forResource: imageFile, withExtension: nil,
             subdirectory: "SeedPack/images"
         )

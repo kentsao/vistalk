@@ -8,7 +8,9 @@ struct MockLLMClient: LLMClient {
     var chatResponse: String
     var embeddings: [[Double]]
 
-    func chatJSON(messages: [ChatMessage], schemaJSON: String) async throws -> Data {
+    func chatJSON(
+        messages: [ChatMessage], schemaJSON: String, imagesB64: [String]?
+    ) async throws -> Data {
         Data(chatResponse.utf8)
     }
 

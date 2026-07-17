@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TopicListView: View {
     @Query(sort: \TopicGroup.name) private var topics: [TopicGroup]
+    @State private var showPhotoImport = false
 
     private let columns = [GridItem(.adaptive(minimum: 260), spacing: 16)]
 
@@ -24,11 +25,19 @@ struct TopicListView: View {
                 ScenarioListView(topic: topic)
             }
             .toolbar {
+                Button {
+                    showPhotoImport = true
+                } label: {
+                    Label("Add photo", systemImage: "photo.badge.plus")
+                }
                 NavigationLink {
                     SettingsView()
                 } label: {
                     Label("Settings", systemImage: "gearshape")
                 }
+            }
+            .sheet(isPresented: $showPhotoImport) {
+                ImportPhotoView()
             }
             .overlay {
                 if topics.isEmpty {
@@ -48,7 +57,7 @@ struct TopicCard: View {
 
     private static let emoji: [String: String] = [
         "coffee-shop": "☕️", "airport": "✈️", "supermarket": "🛒",
-        "restaurant": "🍽️", "city-park": "🌳",
+        "restaurant": "🍽️", "city-park": "🌳", "my-photos": "📸",
     ]
 
     var body: some View {
