@@ -3,19 +3,42 @@ import SwiftUI
 
 struct TopicListView: View {
     @Query(sort: \TopicGroup.name) private var topics: [TopicGroup]
+    @Query private var allScenarios: [Scenario]
     @State private var showPhotoImport = false
+    @State private var topicToRename: TopicGroup?
+    @State private var renameText = ""
 
     private let columns = [GridItem(.adaptive(minimum: 260), spacing: 16)]
+
+    private var dueCount: Int { allScenarios.count(where: \.isDueForReview) }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVGrid(columns: columns, spacing: 16) {
-                    ForEach(topics) { topic in
-                        NavigationLink(value: topic) {
-                            TopicCard(topic: topic)
+                VStack(spacing: 16) {
+                    if dueCount > 0 {
+                        NavigationLink {
+                            ReviewListView()
+                        } label: {
+                            ReviewBanner(dueCount: dueCount)
                         }
                         .buttonStyle(.plain)
+                    }
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(topics) { topic in
+                            NavigationLink(value: topic) {
+                                TopicCard(topic: topic)
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button {
+                                    renameText = topic.name
+                                    topicToRename = topic
+                                } label: {
+                                    Label("Rename…", systemImage: "pencil")
+                                }
+                            }
+                        }
                     }
                 }
                 .padding()
@@ -23,6 +46,21 @@ struct TopicListView: View {
             .navigationTitle("Vistalk")
             .navigationDestination(for: TopicGroup.self) { topic in
                 ScenarioListView(topic: topic)
+            }
+            .alert(
+                "Rename topic",
+                isPresented: .constant(topicToRename != nil),
+                presenting: topicToRename
+            ) { topic in
+                TextField("Topic name", text: $renameText)
+                Button("Rename") {
+                    let trimmed = renameText.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !trimmed.isEmpty { topic.name = trimmed }
+                    topicToRename = nil
+                }
+                Button("Cancel", role: .cancel) { topicToRename = nil }
+            } message: { _ in
+                Text("Right-click or long-press any topic to rename it.")
             }
             .toolbar {
                 Button {
