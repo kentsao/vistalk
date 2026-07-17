@@ -23,6 +23,13 @@ struct TopicListView: View {
             .navigationDestination(for: TopicGroup.self) { topic in
                 ScenarioListView(topic: topic)
             }
+            .toolbar {
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+            }
             .overlay {
                 if topics.isEmpty {
                     ContentUnavailableView(

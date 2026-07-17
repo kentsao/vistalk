@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Transport Security: keep the HTTPS-only default for the wider
+	     internet; permit unencrypted HTTP only for LOCAL network hosts
+	     (Ollama on localhost / the user's own Mac). No global exception. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- iOS shows this in the Local Network permission prompt when the
+	     iPhone connects to the Mac's Ollama. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Vistalk connects to the AI model server (Ollama) running on your own Mac so that all language feedback stays on your local network — nothing is sent to the cloud.</string>
+</dict>
+</plist>
