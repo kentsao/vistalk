@@ -49,6 +49,12 @@ enum ModelConfig {
 
     static let baseURLKey = "ollamaBaseURL"
     static let chatModelKey = "ollamaChatModel"
+    /// "ollama" (server) | "appleIntelligence" (on-device, iOS 26/macOS 26+)
+    static let engineKey = "assessmentEngine"
+
+    static var useOnDeviceEngine: Bool {
+        UserDefaults.standard.string(forKey: engineKey) == "appleIntelligence"
+    }
 
     static func makeClient() -> OllamaClient {
         let defaults = UserDefaults.standard

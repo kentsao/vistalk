@@ -3,12 +3,37 @@ import SwiftUI
 struct SettingsView: View {
     @AppStorage(ModelConfig.baseURLKey) private var baseURL = ModelConfig.defaultBaseURL
     @AppStorage(ModelConfig.chatModelKey) private var chatModel = ModelConfig.defaultChatModel
+    @AppStorage(ModelConfig.engineKey) private var engine = "ollama"
     @State private var probe: ProbeState = .unknown
 
     enum ProbeState { case unknown, checking, ok, unreachable }
 
     var body: some View {
         Form {
+            Section("Assessment engine") {
+                Picker("Engine", selection: $engine) {
+                    Text("Ollama server").tag("ollama")
+                    Text("Apple Intelligence (on-device)").tag("appleIntelligence")
+                }
+                .pickerStyle(.segmented)
+                if engine == "appleIntelligence" {
+                    if let message = OnDeviceEngine.availabilityMessage() {
+                        Label(message, systemImage: "exclamationmark.triangle")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                    } else {
+                        Label(
+                            "Ready — assessments run entirely on this device.",
+                            systemImage: "checkmark.circle.fill"
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                    }
+                    Text("Photo import still uses the Ollama server: the on-device model accepts images starting with the fall 2026 update.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
             Section("Local model server (Ollama)") {
                 TextField("Server URL", text: $baseURL)
                     .textFieldStyle(.roundedBorder)

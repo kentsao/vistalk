@@ -34,18 +34,30 @@ final class PracticeViewModel {
         let references = scenario.referenceAnswers
         let userContext = scenario.userContext
 
+        let useOnDevice = ModelConfig.useOnDeviceEngine
+
         task = Task {
-            // Instant feedback while the LLM thinks.
-            async let quick = try? EmbeddingScorer(client: client)
-                .similarity(userText: trimmed, referenceAnswers: references)
+            // Instant feedback while the LLM thinks (server engine only —
+            // the on-device model has no embedding API).
+            async let quick = useOnDevice
+                ? nil
+                : try? EmbeddingScorer(client: client)
+                    .similarity(userText: trimmed, referenceAnswers: references)
 
             do {
-                let agent = AssessmentAgent(client: client)
-                async let slow = agent.assess(
-                    keyFacts: keyFacts, intro: intro, userText: trimmed,
-                    userContext: userContext)
-                preScore = await quick
-                let result = try await slow
+                let result: AssessmentResult
+                if useOnDevice {
+                    result = try await OnDeviceAssessmentAgent().assess(
+                        keyFacts: keyFacts, intro: intro, userText: trimmed,
+                        userContext: userContext)
+                } else {
+                    let agent = AssessmentAgent(client: client)
+                    async let slow = agent.assess(
+                        keyFacts: keyFacts, intro: intro, userText: trimmed,
+                        userContext: userContext)
+                    preScore = await quick
+                    result = try await slow
+                }
 
                 let attempt = Attempt(
                     userText: trimmed, inputMode: inputMode,
