@@ -10,8 +10,16 @@ struct ChatMessage: Codable, Sendable {
 /// FoundationModelsClient later (on-device Apple Intelligence, milestone 6).
 protocol LLMClient: Sendable {
     /// Structured-output chat: returns the raw JSON produced under `schemaJSON`.
-    func chatJSON(messages: [ChatMessage], schemaJSON: String) async throws -> Data
+    /// `imagesB64` attaches base64 JPEGs to the last message (vision models).
+    func chatJSON(messages: [ChatMessage], schemaJSON: String, imagesB64: [String]?)
+        async throws -> Data
     func embed(texts: [String]) async throws -> [[Double]]
+}
+
+extension LLMClient {
+    func chatJSON(messages: [ChatMessage], schemaJSON: String) async throws -> Data {
+        try await chatJSON(messages: messages, schemaJSON: schemaJSON, imagesB64: nil)
+    }
 }
 
 enum LLMError: LocalizedError {
@@ -75,9 +83,14 @@ final class OllamaClient: LLMClient {
         self.session = URLSession(configuration: config)
     }
 
-    func chatJSON(messages: [ChatMessage], schemaJSON: String) async throws -> Data {
+    func chatJSON(
+        messages: [ChatMessage], schemaJSON: String, imagesB64: [String]?
+    ) async throws -> Data {
         let schema = try JSONSerialization.jsonObject(with: Data(schemaJSON.utf8))
-        let msgs = messages.map { ["role": $0.role, "content": $0.content] }
+        var msgs = messages.map { ["role": $0.role, "content": $0.content] as [String: Any] }
+        if let imagesB64, !imagesB64.isEmpty, !msgs.isEmpty {
+            msgs[msgs.count - 1]["images"] = imagesB64
+        }
         let body: [String: Any] = [
             "model": chatModel,
             "messages": msgs,

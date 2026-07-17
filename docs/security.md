@@ -44,6 +44,17 @@ The untrusted path is therefore *model server → app*. Handling:
   exactly why the permission is requested (connecting to the user's own Mac).
 - iOS apps are always sandboxed; no extra entitlements are declared.
 
+## User photos (both platforms)
+
+- Photos are chosen via the system pickers only: `PhotosPicker` (out-of-process
+  — the app never gets library access, just the picked item) and, on macOS, the
+  open panel backed by the `files.user-selected.read-only` entitlement (read
+  access to exactly the file the user picked, nothing else).
+- Only the ≤1024px downscaled JPEG is kept, inside the app container
+  (`Application Support/UserPhotos`); the original is never copied or uploaded.
+- The downscaled photo is sent only to the user-configured model server for
+  scenario generation — same trust boundary as all other model traffic.
+
 ## Voice input (both platforms)
 
 - Speech recognition runs with `requiresOnDeviceRecognition = true`: audio is
