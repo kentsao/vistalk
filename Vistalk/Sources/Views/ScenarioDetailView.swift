@@ -72,29 +72,3 @@ struct ScenarioDetailView: View {
     }
 }
 
-/// Milestone 2 stub: input UI is real, the scoring engine lands in milestone 3.
-struct PracticeSection: View {
-    let scenario: Scenario
-    @State private var text = ""
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Your description")
-                .font(.headline)
-            TextEditor(text: $text)
-                .frame(minHeight: 120)
-                .padding(8)
-                .background(.background.secondary, in: .rect(cornerRadius: 12))
-                .font(.body)
-            HStack {
-                Spacer()
-                Button("Check my English") {}
-                    .buttonStyle(.borderedProminent)
-                    .disabled(true)
-            }
-            Text("Scoring, corrections, and the native rewrite arrive in milestone 3 (local assessment agent).")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
-}
