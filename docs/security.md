@@ -55,6 +55,14 @@ The untrusted path is therefore *model server → app*. Handling:
 - The downscaled photo is sent only to the user-configured model server for
   scenario generation — same trust boundary as all other model traffic.
 
+## On-device assessment engine (iOS 26 / macOS 26+)
+
+- With the Apple Intelligence engine selected, assessments run in the system
+  on-device model (Foundation Models framework): the learner's text leaves the
+  process only to the OS model — **no network traffic at all** on the practice
+  path. Photo import still uses the configured Ollama server until the
+  framework's image input ships (fall 2026 SDKs).
+
 ## Voice input (both platforms)
 
 - Speech recognition runs with `requiresOnDeviceRecognition = true`: audio is
