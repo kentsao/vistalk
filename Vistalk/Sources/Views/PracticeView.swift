@@ -3,7 +3,7 @@ import SwiftUI
 
 @Observable @MainActor
 final class PracticeViewModel {
-    enum Phase {
+    enum Phase: Equatable {
         case idle
         case scoring(started: Date)
         case done(AssessmentResult)
@@ -20,7 +20,9 @@ final class PracticeViewModel {
         return false
     }
 
-    func submit(scenario: Scenario, text: String, context: ModelContext) {
+    func submit(
+        scenario: Scenario, text: String, inputMode: String, context: ModelContext
+    ) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isScoring else { return }
         phase = .scoring(started: .now)
@@ -44,7 +46,7 @@ final class PracticeViewModel {
                 let result = try await slow
 
                 let attempt = Attempt(
-                    userText: trimmed, inputMode: "text",
+                    userText: trimmed, inputMode: inputMode,
                     contentScore: result.contentScore,
                     grammarScore: result.grammarScore,
                     vocabularyScore: result.vocabularyScore,
@@ -71,7 +73,10 @@ struct PracticeSection: View {
     let scenario: Scenario
     @Environment(\.modelContext) private var context
     @State private var model = PracticeViewModel()
+    @State private var speech = SpeechService()
     @State private var text = ""
+    @State private var typedBeforeRecording = ""
+    @State private var usedVoice = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -88,8 +93,10 @@ struct PracticeSection: View {
                 }
             case .scoring(let started):
                 ScoringProgressView(started: started, preScore: model.preScore)
+                    .transition(.opacity)
             case .done(let result):
                 ResultView(result: result, userText: text)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
                 HStack {
                     Button("Try again") {
                         model.reset()
@@ -97,12 +104,20 @@ struct PracticeSection: View {
                     .buttonStyle(.bordered)
                     Button("New description") {
                         text = ""
+                        usedVoice = false
                         model.reset()
                     }
                     .buttonStyle(.bordered)
                 }
             }
         }
+        .animation(.snappy, value: model.phase)
+        .onChange(of: speech.transcript) {
+            guard speech.isRecording else { return }
+            text = mergeTranscript(
+                typed: typedBeforeRecording, transcript: speech.transcript)
+        }
+        .onDisappear { if speech.isRecording { speech.stop() } }
     }
 
     private var editor: some View {
@@ -111,18 +126,74 @@ struct PracticeSection: View {
                 .frame(minHeight: 120)
                 .padding(8)
                 .background(.background.secondary, in: .rect(cornerRadius: 12))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(
+                            speech.isRecording ? .red : .clear, lineWidth: 2)
+                )
                 .font(.body)
+                .disabled(speech.isRecording)
+            speechStatus
             HStack {
+                micButton
                 Text("\(text.split(separator: " ").count) words")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("Check my English") {
-                    model.submit(scenario: scenario, text: text, context: context)
+                    if speech.isRecording { speech.stop() }
+                    model.submit(
+                        scenario: scenario, text: text,
+                        inputMode: usedVoice ? "voice" : "text",
+                        context: context)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
+        }
+    }
+
+    private var micButton: some View {
+        Button {
+            if !speech.isRecording {
+                typedBeforeRecording = text
+                usedVoice = true
+            }
+            Task { await speech.toggle() }
+        } label: {
+            Label(
+                speech.isRecording ? "Stop" : "Speak",
+                systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill"
+            )
+            .foregroundStyle(speech.isRecording ? .red : Color.accentColor)
+            .symbolEffect(.pulse, isActive: speech.isRecording)
+        }
+        .buttonStyle(.bordered)
+    }
+
+    @ViewBuilder
+    private var speechStatus: some View {
+        switch speech.state {
+        case .denied:
+            Label(
+                "Microphone or speech access was declined — enable both in System Settings › Privacy to speak your answers.",
+                systemImage: "mic.slash"
+            )
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        case .unavailable(let reason):
+            Label(reason, systemImage: "mic.slash")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .recording:
+            Label(
+                "Listening — speak your description, then press Stop.",
+                systemImage: "waveform"
+            )
+            .font(.caption)
+            .foregroundStyle(.red)
+        case .idle:
+            EmptyView()
         }
     }
 }

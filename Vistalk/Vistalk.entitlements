@@ -9,5 +9,8 @@
 	     No server socket, no file access beyond the container. -->
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<!-- Microphone for voice input (on-device speech recognition only). -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
 </dict>
 </plist>
