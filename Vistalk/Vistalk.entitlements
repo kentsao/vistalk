@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- macOS App Sandbox: the app can only do what is declared here. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Outgoing connections only (Ollama on localhost or the LAN).
+	     No server socket, no file access beyond the container. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

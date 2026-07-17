@@ -1,0 +1,71 @@
+# Vistalk security posture
+
+Local-first by design: user data never leaves the device, and AI traffic never
+leaves the user's own machines. This document records the concrete protections
+on each platform and the threat model they answer to.
+
+## Threat model
+
+| Input | Trusted? | Why |
+|---|---|---|
+| Learner-typed text | yes | The device owner talking to their own tutor |
+| Bundled seed pack (pack.json + images) | yes | Built by our pipeline, ships inside the signed app bundle |
+| Ollama HTTP responses | **no** | The user can point Settings at any host; a LAN host or spoofed `.local` name could answer |
+
+The untrusted path is therefore *model server → app*. Handling:
+
+- Responses are decoded with strict `Codable` structs (no `NSCoding`, no dynamic
+  deserialization) — malformed data throws, it cannot execute.
+- Every server-controlled string is rendered exclusively through SwiftUI
+  `Text`/`Label` verbatim initializers — never a WebView, never attributed
+  HTML, never `openURL`. Model output cannot become markup or a link.
+- `URLSessionConfiguration.ephemeral` keeps model traffic out of on-disk caches.
+- Only the learner's practice text and the scenario's facts are ever sent, and
+  only to the host the user explicitly configured in Settings.
+
+## macOS
+
+- **App Sandbox** enabled (`Vistalk.entitlements`), with the single entitlement
+  `com.apple.security.network.client` — outgoing connections only. No server
+  socket, no file access outside the container, no device access (microphone
+  entitlement will be added with voice input in milestone 4).
+- **Hardened Runtime** enabled for Release builds (`flags=0x10002 adhoc,runtime`
+  verified via `codesign -d -vv`). Debug builds disable it automatically because
+  SwiftUI previews' debug dylib is incompatible — expected Xcode behavior.
+
+## iOS
+
+- **App Transport Security** stays at the HTTPS-only default for the internet.
+  The only exception is `NSAllowsLocalNetworking` — the narrowly scoped key
+  covering `.local` hostnames and local IPs — so the iPhone can reach the Mac's
+  Ollama. Plain HTTP to any internet host remains blocked. No
+  `NSAllowsArbitraryLoads`.
+- **Local Network privacy prompt**: `NSLocalNetworkUsageDescription` explains
+  exactly why the permission is requested (connecting to the user's own Mac).
+- iOS apps are always sandboxed; no extra entitlements are declared.
+
+## Data at rest
+
+- SwiftData store (scenarios, attempts, scores) lives in the app's sandboxed
+  container, covered by platform file-level encryption (FileVault / iOS Data
+  Protection).
+- UserDefaults holds only the Ollama URL and model name — no secrets exist in
+  the app at all (no API keys, no tokens, no accounts).
+
+## Known accepted risks
+
+1. **Plaintext HTTP to Ollama on the LAN** (iPhone→Mac mode). Ollama does not
+   serve TLS; an attacker on the same Wi-Fi could spoof the Mac's `.local` name
+   and read practice text / fabricate feedback. Accepted for now: exposure is
+   limited to low-sensitivity practice sentences, and responses are confined to
+   display-only sinks (verified in review). Revisit before any public release —
+   options: user-confirmed host pinning, or a TLS proxy in front of Ollama.
+2. **Server-supplied scores are unclamped** — a hostile server could send
+   absurd numbers; purely cosmetic, SwiftUI clamps drawing.
+
+## Review log
+
+- 2026-07-17 — `/security-review` (agent-assisted) over milestones 2+3:
+  **no HIGH or MEDIUM findings**. Attack surfaces checked: Ollama response
+  handling, ATS scope, entitlements, deserialization, path traversal, secrets,
+  data exposure, caching.
